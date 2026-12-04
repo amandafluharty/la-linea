@@ -3392,7 +3392,7 @@ FamilyID,FatherID,MotherID,Relationship
 5709,6414,7399,married
 5710,6414,7400,married
 5711,6414,7402,married
-5712,7405,7404,married
+5712,7405,7404,partners
 5713,6415,7406,married
 5716,7408,6418,married
 5718,7410,6420,married
@@ -4161,7 +4161,7 @@ FamilyID,FatherID,MotherID,Relationship
 8175,9120,0,married
 8176,8143,9127,married
 8177,9137,8144,married
-8178,9138,9132,married
+8178,9138,9132,partners
 8179,8145,9136,married
 8180,8145,9133,married
 8181,8145,9135,married
@@ -4236,7 +4236,7 @@ FamilyID,FatherID,MotherID,Relationship
 8401,8261,9256,married
 8402,9259,9257,married
 8404,9262,9264,married
-8405,9298,9271,married
+8405,9298,9271,partners
 8406,9273,9270,married
 8407,9295,9289,married
 8408,8269,9272,married
@@ -4496,7 +4496,7 @@ FamilyID,FatherID,MotherID,Relationship
 9082,8657,9754,married
 9083,9774,9773,married
 9084,9772,8663,married
-9089,9784,9790,married
+9089,9784,9790,partners
 9097,9794,9791,married
 9099,9792,9793,married
 9126,9796,9795,married
@@ -4918,7 +4918,7 @@ FamilyID,FatherID,MotherID,Relationship
 10556,10704,10702,married
 10557,10709,10703,married
 10558,9626,10712,married
-10559,10717,10715,married
+10559,10717,10715,partners
 10560,10721,10719,married
 10564,10725,9771,married
 10565,10723,10722,married
