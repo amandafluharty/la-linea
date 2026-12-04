@@ -77,7 +77,8 @@ person_id,category_id,category,description,note
 3750,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 3868,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 4038,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-4261,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)"
+4261,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
+Depends entirely on the unproven link to Abd al-Rahman III through the ""Missing Generations"" placeholder (see Needs checking); if that link is wrong, nothing else supports this tag."
 4273,22,Indigenous ancestry: Mexican,Indigenous peoples of Mexico and New Spain,"FamilySearch portrait is a codex-style Indigenous figure (chosen by a FamilySearch user; a claim, not proof)"
 4275,22,Indigenous ancestry: Mexican,Indigenous peoples of Mexico and New Spain,"FamilySearch portrait labeled ""Postclassic Otomí Male"" (chosen by a FamilySearch user; a claim, not proof)"
 4332,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
@@ -106,7 +107,9 @@ person_id,category_id,category,description,note
 6764,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
 6766,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
 6769,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)"
-6838,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)"
+6838,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
+For: the family lived in Granada after 1492, when it had a large Morisco population.
+Against: many Old Christian settlers lived there too, so this proves nothing; and Lázaro (b. 1560) and Catalina (b. 1565) are recorded as parents of Juan de Cáliz (#5800, b. abt 1575), which is impossible (see Needs checking)."
 7264,2,Crypto-Jewish / Converso,,de la Caballería family
 7267,2,Crypto-Jewish / Converso,,de la Caballería family
 7271,2,Crypto-Jewish / Converso,,de la Caballería family
@@ -116,8 +119,12 @@ person_id,category_id,category,description,note
 7625,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 7691,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
 7692,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)"
-7720,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)"
-7772,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)"
+7720,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
+For: born/recorded in Granada while it was still a Muslim kingdom (to 1492); his descendant Pedro José Manuel López de Montealegre (#4654, 1550-1600) carries the nickname ""Moro"" in the tree.
+Against: ""Jesús"" was a very unusual given name in 1460s Spain, so these early generations may have been filled in later, not copied from records."
+7772,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
+For: the family lived in Granada after 1492, when it had a large Morisco population.
+Against: many Old Christian settlers lived there too, so this proves nothing; and Lázaro (b. 1560) and Catalina (b. 1565) are recorded as parents of Juan de Cáliz (#5800, b. abt 1575), which is impossible (see Needs checking)."
 8145,3,Nobility & royalty,,
 8183,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 8184,2,Crypto-Jewish / Converso,,de la Caballería family
@@ -136,7 +143,9 @@ person_id,category_id,category,description,note
 8611,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 8683,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
 8684,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)"
-8717,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)"
+8717,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
+For: born/recorded in Granada while it was still a Muslim kingdom (to 1492); his descendant Pedro José Manuel López de Montealegre (#4654, 1550-1600) carries the nickname ""Moro"" in the tree.
+Against: ""Jesús"" was a very unusual given name in 1460s Spain, so these early generations may have been filled in later, not copied from records."
 9136,3,Nobility & royalty,,
 9138,3,Nobility & royalty,,
 9172,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
