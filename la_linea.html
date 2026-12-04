@@ -369,13 +369,7 @@ License: MIT
 <div id="sidebar">
   <div class="brand">
     <h1>La Línea</h1>
-    <p>Trace the exact chain of ancestors connecting you to any one person in your tree.</p>
-  </div>
-
-  <div class="panel" id="reloadPanel">
-    <h2>Data</h2>
-    <button id="reloadDataBtn" style="width:100%; padding:8px; border-radius:3px; border:1px solid #00000022; background:var(--paper); cursor:pointer; font-family:var(--sans); font-size:13px;">Reload data</button>
-    <p id="reloadStatus" style="font-size:11px; color:#4A6178; margin:8px 0 0;">Pulls the latest people/families/children/events/places files from the server.</p>
+    <p>Trace your ancestors…</p>
   </div>
 
   <div class="panel" id="loadPanel">
@@ -417,7 +411,7 @@ License: MIT
   <div class="panel" id="wikiPanel" style="display:none;">
     <h2>Researched links</h2>
     <p style="font-size:11.5px; color:#4A6178; line-height:1.5; margin:0 0 10px;">
-      Everyone in this line with a link — from your own research first, then medium- or high-confidence Wikipedia guesses. Click a name to jump to them.
+      Everyone in this line with a link. Click a name to jump to them.
       <a href="research.html" id="researchPageLink" style="color:#2B4A6E; display:none;">Research more people &rarr;</a>
     </p>
     <ul class="resultlist" id="wikiList"></ul>
@@ -534,9 +528,6 @@ License: MIT
   };
 
   var loadPanel = document.getElementById('loadPanel');
-  var reloadDataBtn = document.getElementById('reloadDataBtn');
-  var reloadStatus = document.getElementById('reloadStatus');
-  var reloadStatusDefault = reloadStatus.textContent;
   var dropzone = document.getElementById('dropzone');
   var fileInput = document.getElementById('fileInput');
   var uploadStatus = document.getElementById('uploadStatus');
@@ -1241,8 +1232,8 @@ License: MIT
     return cut + '\u2026';
   }
   function confidenceInfo(c){
-    if(c === 'confirmed') return {label:'Confirmed by your research'};
-    if(c === 'possible') return {label:'Possible match — your research'};
+    if(c === 'confirmed') return {label:'Confirmed by research'};
+    if(c === 'possible') return {label:'Possible match — research'};
     if(c === 'high') return {label:'Likely match'};
     return {label:'Possible match \u2014 medium confidence'};
   }
@@ -2159,61 +2150,6 @@ License: MIT
     }
     // found === 0: nothing served alongside this page — leave the manual upload panel as-is
   }
-  function resetState(){
-    state.people.clear();
-    state.familiesById.clear();
-    state.childToFamily.clear();
-    state.familyChildren.clear();
-    state.eventsByPerson.clear();
-    state.placesById.clear();
-    state.summariesById.clear();
-    state.researchById.clear();
-    state.pictureById.clear();
-    state.pictureKindById.clear();
-    state.categoriesById = new Map();
-    state.marriageByFamily = new Map();
-    state.spouseIndex = null;
-    state.cousinByCouple.clear();
-    state.placeCoords.clear();
-    state.have = {people:false, families:false, children:false, events:false, places:false, summaries:false, research:false, pictures:false, cousins:false, geo:false};
-    state.rootId = null;
-    state.closure = new Map();
-    state.codeToId = new Map();
-    state.relGraph = null;
-    state.relGraphDirty = true;
-    state.mapDirty = true;
-    state.findTargetId = null;
-    state.findPathIds = null;
-    ['fs-people','fs-families','fs-children','fs-events','fs-places','fs-summaries','fs-research','fs-pictures','fs-cousins','fs-geo'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(!el) return;
-      el.classList.remove('ok');
-      var dot = el.querySelector('.dot');
-      if(dot) dot.classList.remove('ok');
-    });
-  }
-  reloadDataBtn.addEventListener('click', function(){
-    var previousRootId = state.rootId;
-    reloadDataBtn.disabled = true;
-    reloadStatus.style.color = '#4A6178';
-    reloadStatus.textContent = 'Reloading\u2026';
-    resetState();
-    autoLoadData(function(found, errors){
-      reloadDataBtn.disabled = false;
-      var hasCore = state.have.people && state.have.families && state.have.children;
-      if(hasCore){
-        if(previousRootId !== null && state.people.has(previousRootId)) setRoot(previousRootId);
-        reloadStatus.style.color = '#2F6459';
-        reloadStatus.textContent = 'Reloaded just now \u2014 ' + state.people.size + ' people, ' + state.familiesById.size + ' families.';
-      } else {
-        legendPanel.style.display = 'none';
-        viewTabs.style.display = 'none';
-        startCard.style.display = 'none';
-        reloadStatus.style.color = '#B03A3A';
-        reloadStatus.textContent = found ? 'Reload failed \u2014 required files missing.' : 'No server data files found \u2014 use the upload panel below.';
-      }
-    });
-  });
   autoLoadData();
 
 })();
