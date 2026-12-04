@@ -57,7 +57,8 @@ person_id,category_id,category,description,note
 2847,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 3016,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 3017,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-3049,22,Indigenous ancestry: Mexican,Indigenous peoples of Mexico and New Spain,"FamilySearch portrait is a codex-style Indigenous figure (chosen by a FamilySearch user; a claim, not proof)"
+3049,22,Indigenous ancestry: Mexican,Indigenous peoples of Mexico and New Spain,"FamilySearch portrait is a codex-style Indigenous figure (chosen by a FamilySearch user; a claim, not proof)
+Her Indigenous descent depends on her being Diego de Tapia's daughter, which is doubtful (see Needs checking)."
 3087,22,Indigenous ancestry: Mexican,Indigenous peoples of Mexico and New Spain,"FamilySearch name and portrait: Indigenous Tlaxcalteca woman (codex painting) (chosen by a FamilySearch user; a claim, not proof)"
 3109,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 3121,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
@@ -115,17 +116,18 @@ Against: many Old Christian settlers lived there too, so this proves nothing; an
 7271,2,Crypto-Jewish / Converso,,de la Caballería family
 7278,2,Crypto-Jewish / Converso,,de la Caballería family
 7280,2,Crypto-Jewish / Converso,,de la Caballería family
-7293,3,Nobility & royalty,,
+7293,3,Nobility & royalty,,"King of Aragon 1479-1516; King of Castile with Isabel I, 1475-1504"
 7625,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 7691,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
-7692,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)"
+7692,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)
+Usually described as a nobleman of Gran Canaria, not Tenerife; the recorded birthplace may be wrong. Not yet checked against a source."
 7720,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
 For: born/recorded in Granada while it was still a Muslim kingdom (to 1492); his descendant Pedro José Manuel López de Montealegre (#4654, 1550-1600) carries the nickname ""Moro"" in the tree.
 Against: ""Jesús"" was a very unusual given name in 1460s Spain, so these early generations may have been filled in later, not copied from records."
 7772,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
 For: the family lived in Granada after 1492, when it had a large Morisco population.
 Against: many Old Christian settlers lived there too, so this proves nothing; and Lázaro (b. 1560) and Catalina (b. 1565) are recorded as parents of Juan de Cáliz (#5800, b. abt 1575), which is impossible (see Needs checking)."
-8145,3,Nobility & royalty,,
+8145,3,Nobility & royalty,,King of Naples 1458-1494; illegitimate son of Alfonso V of Aragon
 8183,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 8184,2,Crypto-Jewish / Converso,,de la Caballería family
 8185,2,Crypto-Jewish / Converso,,de la Caballería family
@@ -135,29 +137,31 @@ Against: many Old Christian settlers lived there too, so this proves nothing; an
 8190,2,Crypto-Jewish / Converso,,de la Caballería family
 8194,2,Crypto-Jewish / Converso,,de la Caballería family
 8196,2,Crypto-Jewish / Converso,,de la Caballería family
-8222,3,Nobility & royalty,,
-8225,3,Nobility & royalty,,
-8238,3,Nobility & royalty,,
+8222,3,Nobility & royalty,,Queen of Aragon and Navarre as the second wife of Juan II
+8225,3,Nobility & royalty,,Queen of Castile 1474-1504
+8238,3,Nobility & royalty,,King of Navarre 1425-1479 and of Aragon 1458-1479
 8289,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 8600,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 8611,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-8683,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)"
-8684,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)"
+8683,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait is an Amazigh (Berber / Canary Islands Guanche) flag (chosen by a FamilySearch user; a claim, not proof)
+'Harimaguada' was a role (the consecrated maidens of Gran Canaria), not a personal name; her own name is unknown."
+8684,5,Indigenous ancestry: Guanche (Canary Islands),"Guanches, the Amazigh-descended Indigenous people of the Canary Islands","FamilySearch portrait depicts an Indigenous Guanche (chosen by a FamilySearch user; a claim, not proof)
+Faycan of Telde was a Gran Canaria title, and his father Artemi Semidán (#9796) ruled Gáldar on Gran Canaria. Gran Canaria's people were the Canarii; 'Guanche' strictly means Tenerife, so the recorded birthplace (Santa Cruz de Tenerife) is probably wrong. Recorded born 1395, which would make him 65 at Autindana's birth (1460). Not yet checked against a source."
 8717,21,Muslim heritage / Morisco,Morisco / Islamic heritage (descendants of Muslims in Spain and Portugal),"FamilySearch portrait is a Morisco/Islamic symbol (chosen by a FamilySearch user; a claim, not proof)
 For: born/recorded in Granada while it was still a Muslim kingdom (to 1492); his descendant Pedro José Manuel López de Montealegre (#4654, 1550-1600) carries the nickname ""Moro"" in the tree.
 Against: ""Jesús"" was a very unusual given name in 1460s Spain, so these early generations may have been filled in later, not copied from records."
-9136,3,Nobility & royalty,,
-9138,3,Nobility & royalty,,
+9136,3,Nobility & royalty,,Queen of Naples as the second wife of Ferrante (Ferdinando I)
+9138,3,Nobility & royalty,,King of Aragon 1416-1458 and of Naples 1442-1458
 9172,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 9189,2,Crypto-Jewish / Converso,,de la Caballería family
 9194,2,Crypto-Jewish / Converso,,de la Caballería family
 9202,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-9249,3,Nobility & royalty,,
-9252,3,Nobility & royalty,,
+9249,3,Nobility & royalty,,King of Aragon 1412-1416 (Ferdinand of Antequera)
+9252,3,Nobility & royalty,,Countess of Alburquerque; Queen of Aragon as the wife of Fernando I
 9658,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 9671,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-9790,2,Crypto-Jewish / Converso,,
-9955,2,Crypto-Jewish / Converso,,
+9790,2,Crypto-Jewish / Converso,,"Jewish, not known to have converted. Tradition names 'Paloma, a Jewish woman of Guadalcanal' as the mother of Alfonso Enríquez (#8666) by Fadrique de Castilla. Her 'ibn Yahya' parentage is a later claim with no source (see Needs checking)."
+9955,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 10261,2,Crypto-Jewish / Converso,,de la Caballería family
 10262,2,Crypto-Jewish / Converso,,de la Caballería family
 10263,2,Crypto-Jewish / Converso,,de la Caballería family
@@ -165,8 +169,8 @@ Against: ""Jesús"" was a very unusual given name in 1460s Spain, so these early
 10271,2,Crypto-Jewish / Converso,,de la Caballería family
 10299,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
 10300,2,Crypto-Jewish / Converso,,"FamilySearch portrait is a Star of David (chosen by a FamilySearch user; a claim, not proof)"
-10352,3,Nobility & royalty,,
-10362,3,Nobility & royalty,,
-10365,3,Nobility & royalty,,
-10366,3,Nobility & royalty,,
-10769,2,Crypto-Jewish / Converso,,
+10352,3,Nobility & royalty,,Probably a duplicate of Juan II de Aragón (#8238); see Needs checking
+10362,3,Nobility & royalty,,King of Castile 1379-1390
+10365,3,Nobility & royalty,,Count of Alburquerque; son of Alfonso XI of Castile
+10366,3,Nobility & royalty,,"Infanta of Portugal, daughter of Pedro I and Inês de Castro; Countess of Alburquerque as the wife of Sancho Alfonso"
+10769,2,Crypto-Jewish / Converso,,"Jewish of Calatayud (not a convert himself); his descendants, the Santángel family, were conversos. Cecil Roth, The Jewish Contribution to Civilization: Luis de Santángel was 'a great-grandson of the Jew Noah Chinillo of Calatayud'."
