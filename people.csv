@@ -1,15 +1,15 @@
 PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
-1,Living,,Female,,,
+1,Amanda,Alvarado,Female,,,
 2,Sergio,Alvarado,Male,1952,,PFJB-JGZ
-3,Living,,Female,,,
-5,Living,,Male,,,
+3,Private,(living),Female,,,
+5,Private,(living),Male,,,
 6,Tiburcia,Saenz,Female,1925,,G4VT-5PN
 7,Teresa,Martinez,Female,1928,,LV8K-5XK
 8,Faustino,González,Male,1924,,G4VT-2YH
 9,Evangelino,Alvarado,Male,1919,,LV8K-5X9
 10,Maribel,Alvarado,Female,1961,,G358-CHB
 11,Francisca,Sauceda,Female,,,P3MC-5QK
-12,Living,,Male,,,
+12,Private,(living),Male,,,
 13,Cleofas,Sáenz Herrera,Male,1897,,G3P1-5NY
 14,Eloisa,González González,Female,1899,,G3P1-TGX
 15,Ramon,Sauceda Castillo,Male,1872,,G8BT-4NB
@@ -39,7 +39,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 39,Matilde,Alcoser,Male,,,M2R1-L22
 40,Benita,González Ozuna,Female,1879,,G3P1-V1H
 41,Apolonio,MARTINEZ,Male,1909,,PSGJ-RRZ
-42,Living,,Male,,,
+42,Private,(living),Male,,,
 43,Felicitas,Alvarado,Female,1927,,GD4H-BQJ
 44,Jesus,Alvarado,Male,1924,,GD4C-3B1
 45,Juana,Alvarado Gonzalez,Female,1927,,G8K2-ZL3
@@ -52,17 +52,17 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 52,Alejandro,Alvarado,Male,1935,,GD67-YJS
 53,Rosaura,Sauceda Hernandez,Female,,,G8BK-159
 54,Maria de la Luz,Vazquez,Female,1900,,ML7Q-59S
-55,Living,,Female,,,
+55,Private,(living),Female,,,
 56,Juliana,Carrion Alcocer,Female,1910,,P4K3-45Q
-57,Living,,Male,,,
-58,Living,,Male,,,
-59,Living,,Male,,,
-60,Living,,Male,,,
+57,Private,(living),Male,,,
+58,Private,(living),Male,,,
+59,Private,(living),Male,,,
+60,Private,(living),Male,,,
 61,Baldemar,González Pruneda,Male,1930,,G4VY-99N
 62,Marcos Pruneda,Gonzalez,Male,1933,,LY57-DH6
 63,Ramiro,Gonzalez,Male,1934,,G4VT-L7S
 64,Elida Valdez,Gonzalez,Female,1927,,PQ8Q-G6K
-65,Living,,Female,,,
+65,Private,(living),Female,,,
 66,Edelmira,Gonzalez Pruneda,Female,1942,,LKMZ-JSN
 67,Marina,De La Garza Martinez,Female,1870,,L553-MV5
 68,Jose Alejandro,Gonzalez,Male,1875,,G48H-RCP
@@ -96,7 +96,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 96,Pedro,Pruneda Martinez,Male,1853,,L46D-J8P
 97,Teofila,Martines,Female,,,M2R1-L21
 98,Cleofas,González González,Male,1904,,GNR6-CJ3
-99,Living,,Male,,,
+99,Private,(living),Male,,,
 100,Irma,Gonzalez,Female,1942,,GD6W-SQW
 101,Laura,gonzalez,Female,1933,,L55S-TG5
 102,Evangelina,,Female,1931,,P7JY-BBV
@@ -111,7 +111,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 111,Domingo,González Marroquin,Male,1907,,G46Z-Z6N
 112,Marcelino,González Marroquin,Male,1909,,G46Z-XJW
 113,Rufina,González Marroquin,Female,1905,,G46Z-7DR
-114,Living,,Male,,,
+114,Private,(living),Male,,,
 115,Benita,Gonzalez,Female,1913,,GPFS-YM6
 116,Santiago,Gonzalez,Male,1840,,L1QL-B8C
 117,José Eleuterio,Gonzalez,Male,1915,,GPF3-4WR
@@ -177,7 +177,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 179,Andres,de la Garza,Male,,,GH3V-4HM
 180,Má Jesusa,Martinez,Female,,,GH3J-TD4
 181,Elojia,Martinez,Female,1859,,GH3T-3VP
-182,Living,,Female,,,
+182,Private,(living),Female,,,
 183,Manuel,Elizondo Martinez,Male,1848,,27BL-3SZ
 184,Jose Simon,Valdez,Male,1845,,LTH8-866
 185,Maria Patricia,Gonzalez Lopez,Female,1854,,LTH8-S7D
@@ -10450,7 +10450,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 10518,Juan,del Junco y de Estrada,Male,,,PQMP-WGM
 10519,Juan Alonso,Perez de Navia,Male,1500,,KGYW-ZH4
 10520,Francisco,Rodriguez,Male,,,MZQR-7M1
-10521,Living,,Female,,,
+10521,Private,(living),Female,,,
 10522,Juana,De Porras,Female,1510,,PS7P-PGR
 10523,Juana De Abizueta,Hernandez,Female,1500,,KGYW-ZHH
 10524,Francisco De,Miranda,Male,1555,,KP9K-MBY
@@ -14718,10 +14718,10 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 14824,Maria ou Ana,Borges de Mesquita,Female,,,GNXC-62J
 14825,Antonio,Bittencourt,Male,1923,,G1H1-ZWN
 14826,Maria,Borges  de Mesquita,Female,,,GQDR-52F
-14827,Living,,Male,,,
+14827,Private,(living),Male,,,
 14828,Isabel,,Female,1589,,PFD3-RY9
 14829,Marta,,Female,1586,,PFD3-VHV
-14830,Living,,Male,,,
+14830,Private,(living),Male,,,
 14831,Amador,,Male,1591,,PFDQ-PBX
 14832,Briatis,,Female,1593,,PFDQ-JZX
 14833,Francisco,,Male,1600,,PFDQ-N5S
@@ -19573,7 +19573,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 19713,Jozefa,Roza,Female,,,PS67-Z27
 19714,Antonio de,Lima,Male,1550,,LZTW-6GX
 19715,Justino,Ribeiro de Abreu,Male,1933,,PMLV-QRC
-19716,Living,,Male,,,
+19716,Private,(living),Male,,,
 19717,Miguel,de Souza,Male,1514,,KN15-ZKH
 19718,Guiomar,de Mendonça,Female,1515,,K2TV-4VW
 19719,Izabel,de Souza,Female,1520,,KN15-ZG6
@@ -22807,7 +22807,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 22971,Iria do,Carvalhal,Female,1519,,KVG9-M3T
 22972,Joana de Sousa de,Bovadilha,Female,1550,,KVG9-MSX
 22973,Mecia,de Alvarenga,Female,,,GCZJ-TTN
-22974,Living,,Male,,,
+22974,Private,(living),Male,,,
 22975,Diogo Mendes,Godinho,Male,,,KVG9-Q9H
 22976,Lopo,Garcia de Alvarenga,Male,1459,,GMCS-VB2
 22977,Diogo,de Alvarenga,Male,1480,,KVLZ-T4H
@@ -23101,11 +23101,11 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 23266,María,de Padilla y Guevara,Female,1500,,GZF5-NNQ
 23267,Antonio,"Sarmiento de Mendoza, Pesquera",Male,1530,,LTWY-9T5
 23268,Leonor,Sarmiento de Mendoza y Pesquera,Female,1540,,K4GB-7WW
-23269,Living,,Male,,,
+23269,Private,(living),Male,,,
 23270,Iñigo,Vélez de Guevara,Male,1498,,GLB9-4BF
 23271,Juan,de Guevara Acuña,Male,1518,,GLB9-3RN
 23272,Diego,de Guevara Acuña,Male,1500,,GLR6-6Q7
-23273,Living,,Female,,,
+23273,Private,(living),Female,,,
 23274,Beltrán,de Guevara Acuña,Male,,,GLB9-71J
 23275,Juana,Enríquez de Acuña,Female,1470,,GHHH-PH6
 23276,Pedro,Guevara,Male,,,GLBW-H94
@@ -26355,4 +26355,4 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26558,Gonçalo,Leitão,Male,1583,,LVS7-46J
 26559,Joana,de Albuquerque,Female,1587,,LJRN-829
 26560,Manuel,R. de Castro,Male,1584,,LVS7-4LW
-26561,Living,,Female,,,
+26561,Private,(living),Female,,,
