@@ -1,0 +1,43 @@
+RootsMagic extraction summary
+================================
+
+PersonTable: 26560
+FamilyTable: 21547
+EventTable: 63412
+PlaceTable: 9039
+ChildTable: 37112
+NameTable: 26560
+FamilySearchTable: 26560
+
+All tables found in this database file:
+  - AddressLinkTable
+  - AddressTable
+  - AncestryTable
+  - ChildTable
+  - CitationLinkTable
+  - CitationTable
+  - ConfigTable
+  - DNATable
+  - EventTable
+  - ExclusionTable
+  - FANTable
+  - FANTypeTable
+  - FactTypeTable
+  - FamilySearchTable
+  - FamilyTable
+  - GroupTable
+  - HealthTable
+  - MediaLinkTable
+  - MultimediaTable
+  - NameTable
+  - PayloadTable
+  - PersonTable
+  - PlaceTable
+  - RoleTable
+  - SourceTable
+  - SourceTemplateTable
+  - TagTable
+  - TaskLinkTable
+  - TaskTable
+  - URLTable
+  - WitnessTable

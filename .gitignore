@@ -1,0 +1,8 @@
+# Only work with the local server (Database/server.py) - not published
+editor.html
+research.html
+# Private research notes ("Needs checking" questions)
+needs_checking.csv
+
+# --- pictures of living people (written by export_web.py) ---
+# --- end living ---
