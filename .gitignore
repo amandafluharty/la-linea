@@ -3,6 +3,8 @@ editor.html
 research.html
 # Private research notes ("Needs checking" questions)
 needs_checking.csv
+# Photos of copyrighted book pages - private research only
+images/capsali_*
 
 # --- pictures of living people (written by export_web.py) ---
 # --- end living ---
