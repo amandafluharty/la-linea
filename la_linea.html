@@ -672,7 +672,8 @@ License: MIT
       if(!id) return;
       state.familiesById.set(id, {
         father: r.FatherID ? (parseInt(r.FatherID,10) || null) : null,
-        mother: r.MotherID ? (parseInt(r.MotherID,10) || null) : null
+        mother: r.MotherID ? (parseInt(r.MotherID,10) || null) : null,
+        partners: (r.Relationship||'').trim() === 'partners'   // had children together, never married
       });
     });
     state.have.families = true;
@@ -1077,8 +1078,9 @@ License: MIT
     }
     return {birth: birth, death: death};
   }
-  // "Married to ..." line for a card: everyone this person shares a family with as a parent,
-  // with the marriage year when there is one (place in the hover text).
+  // "Married to ..." / "Partner of ..." lines for a card: everyone this person shares a family with as a
+  // parent, with the marriage year when there is one (place in the hover text). Families marked
+  // "partners" in the database (children together, never married) go on the "Partner of" line.
   function spousesHtml(id){
     if(!state.spouseIndex){
       state.spouseIndex = new Map();
@@ -1086,26 +1088,27 @@ License: MIT
         if(!f.father || !f.mother) return;
         [[f.father, f.mother], [f.mother, f.father]].forEach(function(pair){
           if(!state.spouseIndex.has(pair[0])) state.spouseIndex.set(pair[0], []);
-          state.spouseIndex.get(pair[0]).push({id: pair[1], fam: fid});
+          state.spouseIndex.get(pair[0]).push({id: pair[1], fam: fid, partners: !!f.partners});
         });
       });
     }
     var list = state.spouseIndex.get(id);
     if(!list || !list.length) return '';
-    var seen = {};
-    var parts = list.filter(function(s){
+    var seen = {}, married = [], partners = [];
+    list.forEach(function(s){
       var p = state.people.get(s.id);
-      if(p && p.given === 'Private' && p.surname === '(living)') return false;   // hidden on the public site
-      return seen[s.id] ? false : (seen[s.id] = true);
-    }).map(function(s){
+      if(p && p.given === 'Private' && p.surname === '(living)') return;   // hidden on the public site
+      if(seen[s.id]) return;
+      seen[s.id] = true;
       var m = state.marriageByFamily && state.marriageByFamily.get(s.fam);
       var place = m && m.placeId ? state.placesById.get(m.placeId) : '';
       var when = m && m.year ? ' (m. ' + m.year + ')' : '';
-      return '<span class="spouse-name"' + (place ? ' title="Married in ' + escapeHtml(place) + '"' : '') + '>' +
-        escapeHtml(personLabel(s.id)) + '</span>' + when;
+      var name = '<span class="spouse-name"' + (place ? ' title="Married in ' + escapeHtml(place) + '"' : '') + '>' +
+        escapeHtml(personLabel(s.id)) + '</span>';
+      if(s.partners) partners.push(name); else married.push(name + when);
     });
-    if(!parts.length) return '';
-    return '<p class="spouses">Married to ' + parts.join('; ') + '</p>';
+    return (married.length ? '<p class="spouses">Married to ' + married.join('; ') + '</p>' : '') +
+           (partners.length ? '<p class="spouses">Partner of ' + partners.join('; ') + '</p>' : '');
   }
   function personWiki(id){
     if(state.researchById.has(id)) return state.researchById.get(id); // null = rejected by you
