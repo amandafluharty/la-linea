@@ -169,6 +169,13 @@ License: MIT
   .card.mother-rel .rel{color:var(--mother-deep);}
   .card .years{font-size:11.5px; color:#6B8093; margin:0;}
   .card .gen{font-size:10.5px; color:#7E93A5; margin-top:4px;}
+  .cat-badges{margin:5px 0 0; display:flex; flex-wrap:wrap; gap:4px; position:relative; z-index:1;}
+  .cat-badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:600; line-height:1;
+    padding:3px 7px 3px 6px; border-radius:10px; cursor:help;
+    color:var(--cat); background:color-mix(in srgb, var(--cat) 12%, #fff); border:1px solid color-mix(in srgb, var(--cat) 35%, transparent);
+  }
+  .cat-badge::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--cat);}
 
   /* faded portrait behind cards that have a picture (from a Wikipedia match or your own Wikipedia link) */
   .card.has-portrait{overflow:hidden; min-height:118px;}
@@ -636,6 +643,8 @@ License: MIT
       loadPlaces(parsed.data);
     } else if(has('person_id') && has('picture')){
       loadPictures(parsed.data);
+    } else if(has('person_id') && has('category_id') && has('category')){
+      loadCategories(parsed.data);
     } else if(has('person_id') && has('link_url') && has('status')){
       loadResearchLinks(parsed.data);
     } else if(has('person_id') && (has('summary') || has('matched_title') || has('match_confidence'))){
@@ -802,6 +811,36 @@ License: MIT
     markFile('fs-pictures');
     if(state.rootId !== null){ buildWikiList(); }
     refreshFindTarget();
+  }
+  // Each person's categories (categories.csv: heritage and the like), shown as badges on their card.
+  // Known categories get a short label and colour; any new category still shows, with its full name.
+  var CATEGORY_STYLE = {
+    2:  {label:'Converso',             color:'#7A4E9C'},
+    3:  {label:'Nobility & royalty',   color:'#B08A2E'},
+    4:  {label:'Conquistador/settler', color:'#8A5A3C'},
+    5:  {label:'Guanche',              color:'#2E7F86'},
+    21: {label:'Morisco',              color:'#3F7D4E'},
+    22: {label:'Indigenous Mexican',   color:'#B4553A'}
+  };
+  function loadCategories(rows){
+    state.categoriesById = new Map();
+    rows.forEach(function(r){
+      var id = parseInt(r.person_id,10), cid = parseInt(r.category_id,10);
+      if(!id || !cid) return;
+      if(!state.categoriesById.has(id)) state.categoriesById.set(id, []);
+      state.categoriesById.get(id).push({id:cid, name:(r.category||'').trim(), desc:(r.description||'').trim(), note:(r.note||'').trim()});
+    });
+    state.have.categories = true;
+    refreshFindTarget();
+  }
+  function categoryBadgesHtml(personId){
+    var list = state.categoriesById && state.categoriesById.get(personId);
+    if(!list || !list.length) return '';
+    return '<p class="cat-badges">' + list.map(function(c){
+      var st = CATEGORY_STYLE[c.id] || {label:c.name, color:'#5E7182'};
+      var tip = c.name + (c.desc ? ' — ' + c.desc : '') + (c.note ? '\n' + c.note : '');
+      return '<span class="cat-badge" style="--cat:' + st.color + '" title="' + escapeHtml(tip) + '">' + escapeHtml(st.label) + '</span>';
+    }).join('') + '</p>';
   }
   function loadCousins(rows){
     state.cousinByCouple.clear();
@@ -1170,6 +1209,7 @@ License: MIT
         (vitals.birth ? '<p class="years">' + vitals.birth + '</p>' : '') +
         (vitals.death ? '<p class="years">' + vitals.death + '</p>' : '') +
         '<p class="gen">Generation ' + entry.gen + '</p>' +
+        categoryBadgesHtml(entry.id) +
         cousinPillHtml(cInfo) +
         wikiBlockHtml;
       applyCardPortrait(card, wiki, state.pictureById.get(entry.id));
@@ -1901,7 +1941,7 @@ License: MIT
   // server — this HTML never needs to change. Falls back silently to the manual upload panel
   // above if none of the files are found (e.g. opening this file directly from disk, where
   // fetch() of local files is blocked by the browser).
-  var AUTO_LOAD_FILES = ['people.csv','families.csv','children.csv','events.csv','places.csv','summaries.csv','research_links.csv','pictures.csv','cousin_marriages.csv','places_geo.csv'];
+  var AUTO_LOAD_FILES = ['people.csv','families.csv','children.csv','events.csv','places.csv','summaries.csv','research_links.csv','pictures.csv','cousin_marriages.csv','places_geo.csv','categories.csv'];
   function autoLoadData(onDone){
     var found = 0, errors = [], pending = AUTO_LOAD_FILES.length;
     AUTO_LOAD_FILES.forEach(function(name){
@@ -1952,6 +1992,7 @@ License: MIT
     state.summariesById.clear();
     state.researchById.clear();
     state.pictureById.clear();
+    state.categoriesById = new Map();
     state.cousinByCouple.clear();
     state.placeCoords.clear();
     state.have = {people:false, families:false, children:false, events:false, places:false, summaries:false, research:false, pictures:false, cousins:false, geo:false};
