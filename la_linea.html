@@ -135,9 +135,10 @@ License: MIT
   .resultlist li:hover{background:var(--father); color:#FFFFFF;}
   .resultlist li .meta{opacity:0.6; font-size:11px; white-space:nowrap;}
   .pic-icon{width:13px; height:13px; margin-left:5px; vertical-align:-2px; opacity:.7; flex:0 0 auto;}
-  .pic-key{font-size:11px; color:#4A6178; margin:8px 0 0; line-height:1.8;}
-  .pic-key .pic-icon{margin:0 3px 0 8px;}
-  .pic-key .pic-icon:first-child{margin-left:0;}
+  .pic-filter{display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px;}
+  .pic-filter button{display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border:1px solid #00000022; border-radius:10px; background:var(--paper); color:#4A6178; font-family:var(--sans); font-size:11px; cursor:pointer;}
+  .pic-filter button .pic-icon{margin:0;}
+  .pic-filter button.on{background:#2B4A6E; border-color:#2B4A6E; color:#fff;}
   #heritageSelect{width:100%; padding:6px 8px; font:inherit; font-size:13px; border:1px solid #C9D3DC; border-radius:2px; background:#fff; color:inherit;}
 
   .legend{display:flex; flex-direction:column; gap:7px; font-size:12.5px;}
@@ -414,13 +415,8 @@ License: MIT
       Everyone in this line with a link. Click a name to jump to them.
       <a href="research.html" id="researchPageLink" style="color:#2B4A6E; display:none;">Research more people &rarr;</a>
     </p>
+    <div class="pic-filter" id="picFilter" role="group" aria-label="Filter by picture"></div>
     <ul class="resultlist" id="wikiList"></ul>
-    <p class="pic-key">
-      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg>portrait
-      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v8c0 5.2-3.4 8.6-8 10-4.6-1.4-8-4.8-8-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3v18M4 10h16" stroke="currentColor" stroke-width="1.6"/></svg>coat of arms
-      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8"/></svg>document
-      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5.5l1.9 4.3 4.6.4-3.5 3 1.1 4.5L12 15.3l-4.1 2.4L9 13.2l-3.5-3 4.6-.4z" fill="currentColor"/></svg>symbol
-    </p>
   </div>
 
   <div class="panel" id="heritagePanel" style="display:none;">
@@ -541,6 +537,8 @@ License: MIT
   var searchResults = document.getElementById('searchResults');
   var wikiPanel = document.getElementById('wikiPanel');
   var wikiList = document.getElementById('wikiList');
+  var picFilter = document.getElementById('picFilter');
+  var picFilterKind = ''; // '' = everyone; a picture kind; or 'none' = no picture
   var legendPanel = document.getElementById('legendPanel');
   var cousinPanel = document.getElementById('cousinPanel');
   var cousinList = document.getElementById('cousinList');
@@ -1249,6 +1247,36 @@ License: MIT
     return ord + ' great-grand' + (isFather ? 'father' : 'mother');
   }
 
+  // ---------------- filter Researched links by picture kind ----------------
+  var PIC_FILTER_ORDER = ['portrait','arms','document','gravestone','map','symbol','picture','none'];
+  function buildPicFilter(entries){
+    var counts = {};
+    entries.forEach(function(e){ counts[e.kind] = (counts[e.kind]||0) + 1; });
+    if(picFilterKind && !counts[picFilterKind]) picFilterKind = '';
+    picFilter.innerHTML = '';
+    picFilter.style.display = entries.length ? '' : 'none';
+    function add(kind, inner, title){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = picFilterKind === kind ? 'on' : '';
+      b.setAttribute('aria-pressed', picFilterKind === kind ? 'true' : 'false');
+      b.title = title;
+      b.innerHTML = inner;
+      b.addEventListener('click', function(){
+        picFilterKind = (picFilterKind === kind || kind === '') ? '' : kind;
+        buildWikiList();
+      });
+      picFilter.appendChild(b);
+    }
+    add('', 'All ' + entries.length, 'Show everyone');
+    PIC_FILTER_ORDER.forEach(function(k){
+      if(!counts[k]) return;
+      if(k === 'none'){ add(k, 'No picture ' + counts[k], 'Only people without a picture'); return; }
+      var ic = PICTURE_ICONS[k];
+      add(k, '<svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true">' + ic.svg + '</svg>' + ic.label.toLowerCase() + ' ' + counts[k], 'Only ' + ic.label.toLowerCase() + ' pictures');
+    });
+  }
+
   // ---------------- wikipedia-matched people ----------------
   function buildWikiList(){
     wikiPanel.style.display = 'block';
@@ -1260,6 +1288,9 @@ License: MIT
     entries.sort(function(a,b){ return b.gen - a.gen; });
 
     wikiList.innerHTML = '';
+    entries.forEach(function(e){ var info = pictureInfo(e.id); e.kind = info ? (PICTURE_ICONS[info.kind] ? info.kind : 'picture') : 'none'; });
+    buildPicFilter(entries);
+    if(picFilterKind) entries = entries.filter(function(e){ return e.kind === picFilterKind; });
     if(entries.length === 0){
       var li = document.createElement('li');
       li.textContent = !hasResearchPage ? 'No links in this line yet.'
