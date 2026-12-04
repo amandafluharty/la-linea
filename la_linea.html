@@ -130,10 +130,15 @@ License: MIT
     border:1px solid #00000022; border-radius:2px; background:#F7FAFC; color:var(--paper-text);
   }
   #searchInput:focus{outline:2px solid var(--father); outline-offset:1px;}
-  .resultlist{list-style:none; margin:8px 0 0; padding:0; max-height:220px; overflow-y:auto;}
+  .resultlist{list-style:none; margin:8px 0 0; padding:0; max-height:220px; overflow-y:auto; overflow-x:hidden;}
   .resultlist li{padding:7px 8px; font-size:13.5px; border-radius:2px; cursor:pointer; display:flex; justify-content:space-between; gap:6px;}
   .resultlist li:hover{background:var(--father); color:#FFFFFF;}
   .resultlist li .meta{opacity:0.6; font-size:11px; white-space:nowrap;}
+  .pic-icon{width:13px; height:13px; margin-left:5px; vertical-align:-2px; opacity:.7; flex:0 0 auto;}
+  .pic-key{font-size:11px; color:#4A6178; margin:8px 0 0; line-height:1.8;}
+  .pic-key .pic-icon{margin:0 3px 0 8px;}
+  .pic-key .pic-icon:first-child{margin-left:0;}
+  #heritageSelect{width:100%; padding:6px 8px; font:inherit; font-size:13px; border:1px solid #C9D3DC; border-radius:2px; background:#fff; color:inherit;}
 
   .legend{display:flex; flex-direction:column; gap:7px; font-size:12.5px;}
   .legend .row{display:flex; align-items:center; gap:8px;}
@@ -416,6 +421,21 @@ License: MIT
       <a href="research.html" id="researchPageLink" style="color:#2B4A6E; display:none;">Research more people &rarr;</a>
     </p>
     <ul class="resultlist" id="wikiList"></ul>
+    <p class="pic-key">
+      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg>portrait
+      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v8c0 5.2-3.4 8.6-8 10-4.6-1.4-8-4.8-8-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3v18M4 10h16" stroke="currentColor" stroke-width="1.6"/></svg>coat of arms
+      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8"/></svg>document
+      <svg class="pic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5.5l1.9 4.3 4.6.4-3.5 3 1.1 4.5L12 15.3l-4.1 2.4L9 13.2l-3.5-3 4.6-.4z" fill="currentColor"/></svg>symbol
+    </p>
+  </div>
+
+  <div class="panel" id="heritagePanel" style="display:none;">
+    <h2>Heritage &amp; demographics</h2>
+    <p style="font-size:11.5px; color:#4A6178; line-height:1.5; margin:0 0 8px;">
+      Ancestors in this line with a category. Pick one, then click a name to see their line.
+    </p>
+    <select id="heritageSelect" aria-label="Heritage category"></select>
+    <ul class="resultlist" id="heritageList"></ul>
   </div>
 
   <div class="panel" id="legendPanel" style="display:none;">
@@ -503,6 +523,7 @@ License: MIT
     summariesById: new Map(),
     researchById: new Map(),
     pictureById: new Map(), // person id -> main picture from the database (pictures.csv)
+    pictureKindById: new Map(), // person id -> that picture's kind: portrait, arms, document, gravestone, map, symbol
     cousinByCouple: new Map(),
     placeCoords: new Map(), // placeId -> {lat, lon, approx} or null (looked up, no match)
     have: {people:false, families:false, children:false, events:false, places:false, summaries:false, research:false, cousins:false, geo:false},
@@ -822,10 +843,14 @@ License: MIT
   // Each person's main picture from the database (pictures.csv): your own uploads and FamilySearch portraits.
   function loadPictures(rows){
     state.pictureById.clear();
+    state.pictureKindById.clear();
     rows.forEach(function(r){
       var id = parseInt(r.person_id,10);
       var pic = (r.picture||'').trim().replace(/\\/g,'/');
-      if(id && pic) state.pictureById.set(id, pic);
+      if(id && pic){
+        state.pictureById.set(id, pic);
+        if((r.kind||'').trim()) state.pictureKindById.set(id, r.kind.trim());
+      }
     });
     state.have.pictures = true;
     markFile('fs-pictures');
@@ -864,8 +889,91 @@ License: MIT
       state.categoriesById.get(id).push({id:cid, name:(r.category||'').trim(), desc:(r.description||'').trim(), note:(r.note||'').trim()});
     });
     state.have.categories = true;
+    if(state.rootId !== null){ buildHeritagePanel(); }
     refreshFindTarget();
   }
+
+  // ---------------- picture kinds (icons in the Researched links list) ----------------
+  var PICTURE_ICONS = {
+    portrait:  {label:'Portrait', svg:'<circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/>'},
+    arms:      {label:'Coat of arms', svg:'<path d="M4 3h16v8c0 5.2-3.4 8.6-8 10-4.6-1.4-8-4.8-8-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3v18M4 10h16" stroke="currentColor" stroke-width="1.6"/>'},
+    document:  {label:'Document', svg:'<path d="M5 2h10l4 4v16H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8"/>'},
+    gravestone:{label:'Gravestone', svg:'<path d="M6 21V10a6 6 0 0 1 12 0v11z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21h18M12 9v6M9.5 11.5h5" stroke="currentColor" stroke-width="1.8"/>'},
+    map:       {label:'Map', svg:'<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 3v16M15 5v16" stroke="currentColor" stroke-width="1.6"/>'},
+    symbol:    {label:'Symbol', svg:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5.5l1.9 4.3 4.6.4-3.5 3 1.1 4.5L12 15.3l-4.1 2.4L9 13.2l-3.5-3 4.6-.4z" fill="currentColor"/>'},
+    picture:   {label:'Picture', svg:'<rect x="3" y="4" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 19l5.5-6 4 4 2.5-2.5L20 19z" fill="currentColor"/>'}
+  };
+  // A Wikipedia/Commons file name usually says what it is
+  function pictureKindFromUrl(url){
+    var f = decodeURIComponent(String(url).split('?')[0].split('/').pop() || '');
+    if(/coa|coat|arms|escudo|blas[oó]n|wappen|stemma|bras[aã]o|armoiries|heraldry|seal|sello|sceau/i.test(f)) return 'arms';
+    if(/map|mapa|carte/i.test(f)) return 'map';
+    if(/signature|firma|document|charter|carta|letter|manuscript|codex|c[oó]dice|testament/i.test(f)) return 'document';
+    if(/tomb|grave|sepulcr|sepolcro|tumba|effigy|monument/i.test(f)) return 'gravestone';
+    if(/\.svg$/i.test(f)) return 'arms';
+    return 'portrait';
+  }
+  // The picture the card would show, and its kind — or null when the card has no picture (as far as is known yet)
+  function pictureInfo(id){
+    var wiki = personWiki(id);
+    var own = state.pictureById.get(id) || '';
+    var src = '';
+    if(wiki){
+      src = wiki.thumb || '';
+      if(!src){ var s = state.summariesById.get(id); if(s && s.thumb) src = s.thumb; }
+      if(!src && Object.prototype.hasOwnProperty.call(imgCache, wiki.url)) src = imgCache[wiki.url] || '';
+    }
+    if(!src) src = own;
+    if(!src) return null;
+    var kind = (src === own && state.pictureKindById.get(id)) || pictureKindFromUrl(src);
+    return {src:src, kind:kind};
+  }
+  function pictureIconHtml(id){
+    var info = pictureInfo(id);
+    if(!info) return '';
+    var ic = PICTURE_ICONS[info.kind] || PICTURE_ICONS.picture;
+    return '<svg class="pic-icon" viewBox="0 0 24 24" role="img" aria-label="' + ic.label + '"><title>' + ic.label + '</title>' + ic.svg + '</svg>';
+  }
+
+  // ---------------- heritage & demographics filter ----------------
+  // Lists the starting person's ancestors who carry the chosen category (categories.csv); click one to see the line.
+  var heritagePanel = null, heritageSelect = null, heritageList = null, heritageChoice = '';
+  function buildHeritagePanel(){
+    heritagePanel = heritagePanel || document.getElementById('heritagePanel');
+    heritageSelect = heritageSelect || document.getElementById('heritageSelect');
+    heritageList = heritageList || document.getElementById('heritageList');
+    if(!heritagePanel || !state.categoriesById || !state.closure) return;
+    var byCat = new Map();
+    state.closure.forEach(function(v, id){
+      (state.categoriesById.get(id) || []).forEach(function(c){
+        if(!byCat.has(c.id)) byCat.set(c.id, {name:c.name, people:[]});
+        byCat.get(c.id).people.push({id:id, gen:v.gen});
+      });
+    });
+    if(!byCat.size){ heritagePanel.style.display = 'none'; return; }
+    heritagePanel.style.display = 'block';
+    var cats = Array.from(byCat.entries()).sort(function(a,b){ return a[1].name.localeCompare(b[1].name); });
+    if(heritageChoice && !byCat.has(parseInt(heritageChoice,10))) heritageChoice = '';
+    heritageSelect.innerHTML = '<option value="">Choose a category…</option>' + cats.map(function(e){
+      var st = CATEGORY_STYLE[e[0]];
+      return '<option value="' + e[0] + '"' + (String(e[0]) === String(heritageChoice) ? ' selected' : '') + '>' +
+        escapeHtml(st ? st.label : e[1].name) + ' (' + e[1].people.length + ')</option>';
+    }).join('');
+    heritageList.innerHTML = '';
+    if(!heritageChoice) return;
+    var entry = byCat.get(parseInt(heritageChoice,10));
+    entry.people.sort(function(a,b){ return b.gen - a.gen; }).forEach(function(e){
+      var li = document.createElement('li');
+      var years = personYearRange(e.id);
+      li.innerHTML = '<span>' + personLabel(e.id) + pictureIconHtml(e.id) + '</span>' +
+        '<span class="meta">' + (e.gen === 0 ? 'Starting person' : 'Gen ' + e.gen) + (years ? ' · ' + years : '') + '</span>';
+      li.addEventListener('click', function(){ showChainTo(e.id); });
+      heritageList.appendChild(li);
+    });
+  }
+  document.addEventListener('change', function(ev){
+    if(ev.target && ev.target.id === 'heritageSelect'){ heritageChoice = ev.target.value; buildHeritagePanel(); }
+  });
   function categoryBadgesHtml(personId){
     var list = state.categoriesById && state.categoriesById.get(personId);
     if(!list || !list.length) return '';
@@ -1175,11 +1283,12 @@ License: MIT
       var years = personYearRange(e.id);
       li.innerHTML =
         '<span>' +
-        personLabel(e.id) + (e.wiki.title ? '<br><span class="meta" style="display:inline;">' + e.wiki.title + '</span>' : '') + '</span>' +
+        personLabel(e.id) + pictureIconHtml(e.id) + (e.wiki.title ? '<br><span class="meta" style="display:inline;">' + e.wiki.title + '</span>' : '') + '</span>' +
         '<span class="meta">' + (e.gen === 0 ? 'Starting person' : 'Gen ' + e.gen) + (years ? ' \u00b7 '+years : '') + '</span>';
       li.addEventListener('click', function(){ showChainTo(e.id); });
       wikiList.appendChild(li);
     });
+    buildHeritagePanel();
   }
 
   // ---------------- search (change starting person only) ----------------
@@ -2060,6 +2169,7 @@ License: MIT
     state.summariesById.clear();
     state.researchById.clear();
     state.pictureById.clear();
+    state.pictureKindById.clear();
     state.categoriesById = new Map();
     state.marriageByFamily = new Map();
     state.spouseIndex = null;
