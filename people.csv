@@ -10286,7 +10286,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 10354,Beatriz,Venegas Méndez,Female,1385,,G2WS-HGG
 10355,Sancho,Aragón,Male,1401,,G3Z4-7J5
 10356,Leonor,de Aragón,Female,1358,,PMP7-QLV
-10357,Enrique,D' Aragón,Male,1390,,PX9G-Z6M
+10357,Enrique,D' Aragón,Male,1400,,PX9G-Z6M
 10358,Inês,Anes,Female,1457,,G9DK-MFR
 10359,María de,Aragón,Female,1403,,G8S7-19X
 10360,João,Afonso do Canto,Male,1385,,G98M-Z2K
@@ -18592,7 +18592,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 18723,Fernão,Pereira do Lago,Male,1530,,GMWD-C2L
 18724,Juliana,Pereira,Female,,,G273-D83
 18725,Eleanor de,Holland,Female,1405,,K4P6-ZVD
-18726,Isabel,Plantagenet,Female,1411,,PF4Y-BXL
+18726,Isabel,Plantagenet,Female,1409,,PF4Y-BXL
 18727,Maria,Pereira do Lago,Female,1513,,G27S-4DN
 18728,Francisca,Alvares Barroso,Female,1490,,G3MS-4PG
 18729,Richard,Despenser,Male,1396,,GN75-84S
