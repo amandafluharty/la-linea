@@ -1191,10 +1191,17 @@ License: MIT
 
   // Open "Find anyone" on the starting person's earliest ancestor: the one furthest back in
   // generations, and among those the earliest born (or died). Skipped once you pick someone yourself.
+  // Lines that pass through a "Missing Generations" placeholder are left out: their generation
+  // count isn't real, so they shouldn't decide who counts as furthest back.
   function earliestAncestorId(){
     var best = null, bestGen = 0, bestYear = Infinity;
+    var gapCodes = [];
+    state.closure.forEach(function(node, id){
+      if(node.gen && /missing\s+generations?/i.test(personLabel(id))) gapCodes.push(node.code);
+    });
     state.closure.forEach(function(node, id){
       if(!node.gen) return;
+      for(var k=0;k<gapCodes.length;k++){ if(node.code.indexOf(gapCodes[k]) === 0) return; }
       var ev = state.eventsByPerson.get(id) || {};
       var y = parseInt(ev.birthYear, 10) || ((parseInt(ev.deathYear, 10) || 0) - 50) || Infinity;
       if(y <= 0) y = Infinity;
@@ -1612,9 +1619,16 @@ License: MIT
     }).addTo(leafletMap);
     markersLayer = L.layerGroup().addTo(leafletMap);
     scopeLineLayer = L.layerGroup().addTo(leafletMap);
+    leafletMap.on('popupclose', function(){
+      if(mapTime.resumeLeft > 0 && !mapTime.openingStory) resumeAfterStory();      // closed the story pop-up: carry on now
+    });
     leafletMap.on('popupopen', function(e){
       var el = e.popup.getElement();
       if(!el) return;
+      el.addEventListener('mousedown', function(ev){      // reading it: hold here until play is pressed
+        if(ev.target.closest && ev.target.closest('.leaflet-popup-close-button')) return;
+        if(mapTime.resumeLeft > 0){ cancelStoryResume(); syncTimeUi(); }
+      });
       var links = el.querySelectorAll('.place-person-link');
       for(var i=0;i<links.length;i++){
         links[i].addEventListener('click', function(ev){
@@ -1879,7 +1893,7 @@ License: MIT
 
   // ---- year filter (slider under the map) ----
   // mapTime.lo/hi = the selected window; null means "all years" (undated records shown too)
-  var mapTime = {lo: null, hi: null, domain: null, playing: null};
+  var mapTime = {lo: null, hi: null, domain: null, playing: null, storySeen: new Set(), resumeTimer: null, resumeLeft: 0};
   var lastMapArgs = null; // {byPlace, pending} from the latest refresh, so the slider can redraw without refetching
   var mtLo = document.getElementById('mtLo'), mtHi = document.getElementById('mtHi');
   var mtLabel = document.getElementById('mtLabel'), mtPlay = document.getElementById('mtPlay');
@@ -1928,7 +1942,8 @@ License: MIT
       (mapTime.lo <= mapTime.domain.lo ? 'Up to ' + mapTime.hi :
        mapTime.hi >= mapTime.domain.hi ? mapTime.lo + ' on' : mapTime.lo + ' – ' + mapTime.hi);
     mtReset.style.visibility = timeFilterActive() ? 'visible' : 'hidden';
-    mtPlay.textContent = mapTime.playing ? '❚❚' : '▶';
+    if(mapTime.resumeLeft > 0) mtLabel.textContent = mapTime.hi + ' · next in ' + mapTime.resumeLeft + 's';
+    mtPlay.textContent = (mapTime.playing || mapTime.resumeLeft > 0) ? '❚❚' : '▶';
     mtPlay.setAttribute('aria-label', mapTime.playing ? 'Pause' : 'Play through time');
   }
   var timeRedrawQueued = false;
@@ -1943,6 +1958,30 @@ License: MIT
   }
   function stopPlaying(){
     if(mapTime.playing){ clearInterval(mapTime.playing); mapTime.playing = null; }
+    cancelStoryResume();
+  }
+  // after pausing on a story, carry on by itself after a few seconds; clicking inside the
+  // pop-up holds it there (press play to go on), closing the pop-up carries on at once
+  var STORY_HOLD_SECONDS = 8;
+  function cancelStoryResume(){
+    if(mapTime.resumeTimer){ clearInterval(mapTime.resumeTimer); mapTime.resumeTimer = null; }
+    mapTime.resumeLeft = 0;
+  }
+  function scheduleStoryResume(){
+    cancelStoryResume();
+    mapTime.resumeLeft = STORY_HOLD_SECONDS;
+    mapTime.resumeTimer = setInterval(function(){
+      mapTime.resumeLeft--;
+      if(mapTime.resumeLeft <= 0){ resumeAfterStory(); return; }
+      syncTimeUi();
+    }, 1000);
+    syncTimeUi();
+  }
+  function resumeAfterStory(){
+    cancelStoryResume();
+    if(mapTime.playing || !mapTime.domain || mapTime.hi >= mapTime.domain.hi){ syncTimeUi(); return; }
+    startPlayTimer();
+    syncTimeUi();
   }
   mtLo.addEventListener('input', function(){
     stopPlaying();
@@ -1982,7 +2021,9 @@ License: MIT
         stopPlaying();
         mapTime.storyFocus = stop.ids;
         mapTime.openPlaceIds = stop.placeIds;
+        stop.ids.forEach(function(id){ mapTime.storySeen.add(id); });
         redrawForTime();
+        scheduleStoryResume();
         return;
       }
       mapTime.hi = to;
@@ -1998,6 +2039,9 @@ License: MIT
       p.items.forEach(function(it){
         var y = parseInt(it.year, 10);
         if(!y || y <= from || y > to || !storyFor(it.id)) return;
+        if(mapTime.storySeen.has(it.id)) return;          // once per person (not again at their death)
+        var g = coordsForPlace(placeId, p.name);
+        if(!g || g === 'failed') return;                  // no pin on the map to open
         if(mapTime.lo > mapTime.domain.lo && y < mapTime.lo) return;
         if(!best || y < best.year) best = {year:y, ids:[it.id], placeIds:[placeId]};
         else if(y === best.year && best.placeIds[0] === placeId) best.ids.push(it.id);
@@ -2007,9 +2051,9 @@ License: MIT
   }
   mtPlay.addEventListener('click', function(){
     if(!mapTime.domain) return;
-    if(mapTime.playing){ stopPlaying(); syncTimeUi(); return; }
+    if(mapTime.playing || mapTime.resumeLeft > 0){ stopPlaying(); syncTimeUi(); return; }
     var d = mapTime.domain;
-    if(!timeFilterActive() || mapTime.hi >= d.hi) mapTime.hi = Math.min(d.hi, mapTime.lo + 10);
+    if(!timeFilterActive() || mapTime.hi >= d.hi){ mapTime.hi = Math.min(d.hi, mapTime.lo + 10); mapTime.storySeen = new Set(); }
     startPlayTimer();
     redrawForTime();
   });
@@ -2080,7 +2124,7 @@ License: MIT
     });
 
     if(scoped) drawScopeLine();
-    if(toOpen){ mapTime.openPlaceIds = null; toOpen.openPopup(); }
+    if(toOpen){ mapTime.openPlaceIds = null; mapTime.openingStory = true; toOpen.openPopup(); mapTime.openingStory = false; }
 
     if(fit && bounds.length) leafletMap.fitBounds(bounds, {padding:[30,30], maxZoom:6});
     setMapStatus(byPlace, pending);
