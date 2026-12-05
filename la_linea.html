@@ -881,7 +881,8 @@ License: MIT
         host: host,
         confidence: status,
         summaryEn: (r.summary_en||'').trim(),            // English summary (a translation when translated_from is set)
-        translated: (r.translated_from||'').trim()
+        translated: (r.translated_from||'').trim(),
+        fullArticle: (r.full_article||'').trim() === '1'   // the whole article can be read in the reader
       });
     });
     state.have.research = true;
@@ -1534,8 +1535,8 @@ License: MIT
             '<p><span class="wiki-conf">' + escapeHtml(conf.label) + (wiki.title ? ' \u00b7 ' + escapeHtml(wiki.title) : '') + '</span>' +
             escapeHtml(truncateText(wiki.summaryEn || wiki.summary || '', 220)) + ' ' +
             '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' \u2192</a>' +
-            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' +
-              '<button type="button" class="read-article" data-id="' + entry.id + '">Read the full article in English</button>' : '') + '</p>' +
+            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' : '') +
+            readArticleButton(wiki, entry.id) + '</p>' +
           '</div>';
       }
 
@@ -2212,14 +2213,32 @@ License: MIT
     }).catch(function(err){ articleLoading = null; throw err; });
     return articleLoading;
   }
-  // the stored text uses Wikipedia-style "== Heading ==" lines; everything else is paragraphs
+  function readArticleButton(w, id){
+    if(!w || !w.fullArticle) return '';
+    return '<button type="button" class="read-article" data-id="' + id + '">' +
+      (w.translated ? 'Read the full article in English' : 'Read the full article') + '</button>';
+  }
+  // the stored text uses Wikipedia-style "== Heading ==" lines; everything else is paragraphs.
+  // Headings with nothing under them (e.g. "References", whose list isn't in the stored text) are dropped,
+  // and so are Wikimedia Commons notices.
   function articleBodyHtml(text){
-    return text.replace(/\r/g, '').split('\n').map(function(line){
-      line = line.trim();
-      if(!line) return '';
+    var items = [];
+    text.replace(/\r/g, '').split('\n').forEach(function(line){
+      // Wikipedia's citation-template warnings, e.g. "{{cite book}}: CS1 maint: location missing publisher (link)"
+      line = line.replace(/\s*\{\{[^}]*\}\}:[^\n]*?\((?:help|link)\)/g, '').trim();
+      if(!line || (/Wikimedia Commons/i.test(line) && line.length < 160)) return;
       var m = line.match(/^(={2,4})\s*(.*?)\s*=+$/);
-      if(m) return m[1].length === 2 ? '<h3>' + escapeHtml(m[2]) + '</h3>' : '<h4>' + escapeHtml(m[2]) + '</h4>';
-      return '<p>' + escapeHtml(line) + '</p>';
+      items.push(m ? {level:m[1].length, text:m[2]} : {level:0, text:line});
+    });
+    return items.map(function(it, i){
+      if(!it.level) return '<p>' + escapeHtml(it.text) + '</p>';
+      // keep a heading only if some text comes before the next heading at its level or higher
+      for(var j=i+1;j<items.length;j++){
+        if(!items[j].level) break;
+        if(items[j].level <= it.level){ j = items.length; break; }
+      }
+      if(j >= items.length) return '';
+      return it.level === 2 ? '<h3>' + escapeHtml(it.text) + '</h3>' : '<h4>' + escapeHtml(it.text) + '</h4>';
     }).join('');
   }
   var articleReader = null;
@@ -2255,15 +2274,22 @@ License: MIT
     loadArticles().then(function(map){
       var a = map.get(id);
       if(!a){ content.querySelector('.ar-meta').textContent = 'The full article isn’t available for this person yet.'; return; }
-      var lang = LANG_NAMES[a.lang] || a.lang;
+      var english = a.lang === 'en';
+      var lang = english ? 'English' : (LANG_NAMES[a.lang] || a.lang);
       var src = '<a href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener">“' + escapeHtml(a.title) + '” on ' + escapeHtml(lang) + ' Wikipedia</a>';
+      var licence = '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>';
+      var rev = a.revision_id ? ' (revision ' + escapeHtml(a.revision_id) + ')' : '';
       content.innerHTML =
         '<h2>' + escapeHtml(a.title || personLabel(id)) + '</h2>' +
-        '<p class="ar-meta">English translation of ' + src + '. Machine translation by AI — check the original for anything important.</p>' +
+        (english
+          ? '<p class="ar-meta">From ' + src + '.</p>'
+          : '<p class="ar-meta">English translation of ' + src + '. Machine translation by AI — check the original for anything important.</p>') +
         '<div class="ar-body">' + articleBodyHtml(a.english_text) + '</div>' +
-        '<p class="ar-foot">Original article by Wikipedia contributors' + (a.revision_id ? ' (revision ' + escapeHtml(a.revision_id) + ')' : '') +
-          ', licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. ' +
-          'This translation is a derivative work shared under the same licence. Notes, references and images from the original are not included.</p>';
+        (english
+          ? '<p class="ar-foot">Article by Wikipedia contributors' + rev + ', licensed under ' + licence + '. ' +
+            'Shown as plain text: notes, references, tables and images from the original are not included.</p>'
+          : '<p class="ar-foot">Original article by Wikipedia contributors' + rev + ', licensed under ' + licence + '. ' +
+            'This translation is a derivative work shared under the same licence. Notes, references and images from the original are not included.</p>');
     }).catch(function(){
       content.querySelector('.ar-meta').innerHTML = 'Couldn’t load the article here.' +
         (w && w.url ? ' <a href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">Read the original →</a>' : '');
@@ -2308,8 +2334,8 @@ License: MIT
           (text ? '<p>' + escapeHtml(truncateText(text, 260)) + '</p>' : '') +
           '<a class="pp-more" href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">' +
             escapeHtml(w.title || linkSiteName(w)) + ' \u2192</a>' +
-          (w.translated ? '<span class="pp-note">Translated from the ' + escapeHtml(LANG_NAMES[w.translated] || w.translated) + ' article</span>' +
-            '<button type="button" class="read-article" data-id="' + it.id + '">Read the full article in English</button>' : '') +
+          (w.translated ? '<span class="pp-note">Translated from the ' + escapeHtml(LANG_NAMES[w.translated] || w.translated) + ' article</span>' : '') +
+          readArticleButton(w, it.id) +
         '</div>';
       }
       return '<li' + (w ? ' class="has-story"' : '') + '><a href="#" class="place-person-link" data-id="' + it.id + '">' + escapeHtml(personLabel(it.id)) + '</a>' +
