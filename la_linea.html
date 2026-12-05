@@ -259,8 +259,8 @@ License: MIT
   #mapLegend .ml-row{display:flex; align-items:center; gap:6px; margin-top:5px;}
   #mapLegend .ml-dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
   #mapTime{
-    position:absolute; z-index:500; left:12px; right:12px; bottom:26px; max-width:620px; margin:0 auto;
-    display:flex; align-items:center; gap:12px; background:var(--paper); color:var(--paper-text);
+    position:absolute; z-index:500; left:12px; right:12px; bottom:26px; max-width:720px; margin:0 auto;
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; background:var(--paper); color:var(--paper-text);
     padding:9px 14px; border-radius:3px; box-shadow:0 1px 6px rgba(0,0,0,0.3); font-size:12px;
   }
   #mtPlay{
@@ -292,6 +292,10 @@ License: MIT
     flex:0 0 auto; font-family:var(--sans); font-size:11px; font-weight:600; color:var(--father-deep);
     background:none; border:1px solid #00000022; border-radius:12px; padding:3px 10px; cursor:pointer;
   }
+  #mtSpeed{
+    flex:0 0 auto; font-family:var(--sans); font-size:11px; font-weight:600; color:var(--father-deep);
+    background:#fff; border:1px solid #00000022; border-radius:12px; padding:2px 6px; cursor:pointer;
+  }
   #mapStatus{
     background:var(--paper); color:#4A6178; font-size:12px; line-height:1.4;
     padding:7px 12px; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,0.25);
@@ -313,6 +317,26 @@ License: MIT
   .place-popup a.place-person-link{color:var(--father-deep); font-weight:600; text-decoration:none; display:block;}
   .place-popup a.place-person-link:hover{text-decoration:underline;}
   .place-popup .meta{display:block; color:#7E93A5; font-size:11px; margin-top:1px;}
+  .place-popup.wide{max-width:320px;}
+  .place-popup.wide ul{max-height:300px;}
+  .wiki-tr{display:block; font-size:10.5px; font-style:italic; color:#7E93A5; margin-top:3px;}
+  .stories{margin-top:8px; position:relative; z-index:1;}
+  details.story{border-top:1px solid #00000014; padding:6px 0 2px; font-size:12.5px;}
+  details.story summary{cursor:pointer; font-weight:600; color:var(--paper-text); list-style-position:inside;}
+  .story-kind{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; border-radius:8px; padding:1px 7px; margin-right:4px; vertical-align:1px;}
+  details.story.family .story-kind{background:#F3E3C3; color:#7A5410;}
+  details.story.research .story-kind{background:#DCE6EF; color:#2C4A66;}
+  .story-meta{margin:4px 0 0; font-size:11px; color:#7E93A5;}
+  .story-body{margin:6px 0 4px; line-height:1.55; white-space:normal;}
+  .story-src-h{margin:6px 0 2px; font-size:11px; font-weight:700; color:#4A6178;}
+  .story-srcs{margin:0 0 4px; padding-left:16px; font-size:11.5px;}
+  .pp-story{margin:6px 0 2px; overflow:hidden; font-size:12px; line-height:1.45; color:var(--paper-text);}
+  .pp-story p{margin:0 0 4px;}
+  .pp-thumb{float:left; width:56px; height:68px; object-fit:cover; object-position:top; margin:2px 8px 4px 0; border-radius:2px; background:#eee;}
+  .pp-more{font-size:11.5px; font-weight:600; color:var(--father-deep); text-decoration:none;}
+  .pp-more:hover{text-decoration:underline;}
+  .pp-note{display:block; font-size:10.5px; color:#7E93A5; font-style:italic; margin-top:2px;}
+  #mtStories{flex:0 0 auto; font-family:var(--sans); font-size:11px; font-weight:600; color:var(--father-deep); display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap;}
 
   #findWrap{flex:1; display:none; flex-direction:column; overflow:hidden; min-height:0;}
   #findSearchBar{flex:0 0 auto; padding:28px 32px 0; position:relative;}
@@ -473,6 +497,13 @@ License: MIT
         <input type="range" id="mtHi" aria-label="Latest year shown">
       </div>
       <span id="mtLabel">All years</span>
+      <select id="mtSpeed" aria-label="Play speed" title="Play speed">
+        <option value="120">Slowest</option>
+        <option value="60" selected>Slow</option>
+        <option value="30">Normal</option>
+        <option value="12">Fast</option>
+      </select>
+      <label id="mtStories" title="While playing, pause on each person with an article and open their story"><input type="checkbox" id="mtStoriesBox" checked> Pause on stories</label>
       <button type="button" id="mtReset">Show all</button>
     </div>
   </div>
@@ -660,6 +691,10 @@ License: MIT
       loadPlaces(parsed.data);
     } else if(has('person_id') && has('picture')){
       loadPictures(parsed.data);
+    } else if(has('story_id') && has('kind') && has('body')){
+      loadStories(parsed.data);
+    } else if(has('story_id') && has('stance')){
+      loadStorySources(parsed.data);
     } else if(has('person_id') && has('category_id') && has('category')){
       loadCategories(parsed.data);
     } else if(has('person_id') && has('link_url') && has('status')){
@@ -826,7 +861,9 @@ License: MIT
         // Windows-style "images\x.jpg" would be read as an escape code inside CSS url(), so use forward slashes
         thumb: (r.image||'').trim().replace(/^"+|"+$/g,'').replace(/\\/g,'/'), // your own picture (file in the Web folder, e.g. images/x.jpg, or a web address)
         host: host,
-        confidence: status
+        confidence: status,
+        summaryEn: (r.summary_en||'').trim(),            // English summary (a translation when translated_from is set)
+        translated: (r.translated_from||'').trim()
       });
     });
     state.have.research = true;
@@ -885,6 +922,54 @@ License: MIT
     state.have.categories = true;
     if(state.rootId !== null){ buildHeritagePanel(); }
     refreshFindTarget();
+  }
+
+  // ---------------- stories ----------------
+  // stories.csv: family stories (told in the family) and research stories (from records, books, articles),
+  // each linked to the people it is about; story_sources.csv: the sources each story cites.
+  var LANG_NAMES = {es:'Spanish', it:'Italian', fr:'French', pt:'Portuguese', de:'German', ca:'Catalan', la:'Latin'};
+  state.storiesByPerson = new Map();
+  state.storySources = new Map();
+  function loadStories(rows){
+    state.storiesByPerson = new Map();
+    rows.forEach(function(r){
+      var st = {id: parseInt(r.story_id,10), kind: (r.kind||'family').trim(), title: (r.title||'').trim(), body: (r.body||'').trim(),
+                toldBy: (r.told_by||'').trim(), date: (r.date_text||'').trim()};
+      (r.person_ids||'').split(';').forEach(function(x){
+        var id = parseInt(x,10); if(!id) return;
+        if(!state.storiesByPerson.has(id)) state.storiesByPerson.set(id, []);
+        state.storiesByPerson.get(id).push(st);
+      });
+    });
+    refreshFindTarget();
+  }
+  function loadStorySources(rows){
+    state.storySources = new Map();
+    rows.forEach(function(r){
+      var id = parseInt(r.story_id,10); if(!id) return;
+      if(!state.storySources.has(id)) state.storySources.set(id, []);
+      state.storySources.get(id).push({title:(r.title||'').trim(), url:(r.url||'').trim(), author:(r.author||'').trim(),
+        publication:(r.publication||'').trim(), detail:(r.detail||'').trim(), stance:(r.stance||'').trim()});
+    });
+    refreshFindTarget();
+  }
+  function storiesHtml(id){
+    var list = state.storiesByPerson.get(id);
+    if(!list || !list.length) return '';
+    return '<div class="stories">' + list.map(function(st){
+      var research = st.kind === 'research';
+      var meta = [st.date, st.toldBy && (research ? 'by ' : 'told by ') + st.toldBy].filter(Boolean).join(' \u00b7 ');
+      var srcs = state.storySources.get(st.id) || [];
+      var srcHtml = srcs.length ? '<p class="story-src-h">Sources</p><ul class="story-srcs">' + srcs.map(function(s){
+        var label = escapeHtml(s.title || s.url) + (s.author ? ', ' + escapeHtml(s.author) : '') + (s.publication ? ' (' + escapeHtml(s.publication) + ')' : '') +
+          (s.detail ? ', ' + escapeHtml(s.detail) : '') + (s.stance === 'disputes' ? ' \u2014 disputes this' : '');
+        return '<li>' + (s.url ? '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + label + '</a>' : label) + '</li>';
+      }).join('') + '</ul>' : '';
+      return '<details class="story ' + (research ? 'research' : 'family') + '"><summary>' +
+        '<span class="story-kind">' + (research ? 'Research story' : 'Family story') + '</span> ' + escapeHtml(st.title) + '</summary>' +
+        (meta ? '<p class="story-meta">' + escapeHtml(meta) + '</p>' : '') +
+        '<div class="story-body">' + escapeHtml(st.body).replace(/\n/g, '<br>') + '</div>' + srcHtml + '</details>';
+    }).join('') + '</div>';
   }
 
   // ---------------- picture kinds (icons in the Researched links list) ----------------
@@ -1073,7 +1158,7 @@ License: MIT
         buildClosure();
         buildWikiList();
         buildCousinList();
-        refreshFindTarget();
+        if(state.findAuto || state.findTargetId === null) showEarliestAncestor(); else refreshFindTarget();
       }
     }
   }
@@ -1100,7 +1185,28 @@ License: MIT
     findResults.innerHTML = '';
     findPerson.style.display = 'none';
     findEmpty.style.display = 'flex';
+    showEarliestAncestor();
     setView('find');
+  }
+
+  // Open "Find anyone" on the starting person's earliest ancestor: the one furthest back in
+  // generations, and among those the earliest born (or died). Skipped once you pick someone yourself.
+  function earliestAncestorId(){
+    var best = null, bestGen = 0, bestYear = Infinity;
+    state.closure.forEach(function(node, id){
+      if(!node.gen) return;
+      var ev = state.eventsByPerson.get(id) || {};
+      var y = parseInt(ev.birthYear, 10) || ((parseInt(ev.deathYear, 10) || 0) - 50) || Infinity;
+      if(y <= 0) y = Infinity;
+      if(node.gen > bestGen || (node.gen === bestGen && y < bestYear)){ best = id; bestGen = node.gen; bestYear = y; }
+    });
+    return best;
+  }
+  function showEarliestAncestor(){
+    if(state.findTargetId !== null && !state.findAuto) return;
+    var id = earliestAncestorId();
+    if(id === null) return;
+    selectFindPerson(id, personLabel(id), true);
   }
 
   function buildClosure(){
@@ -1401,8 +1507,9 @@ License: MIT
         wikiBlockHtml =
           '<div class="wiki-summary">' +
             '<p><span class="wiki-conf">' + escapeHtml(conf.label) + (wiki.title ? ' \u00b7 ' + escapeHtml(wiki.title) : '') + '</span>' +
-            escapeHtml(truncateText(wiki.summary || '', 220)) + ' ' +
-            '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' \u2192</a></p>' +
+            escapeHtml(truncateText(wiki.summaryEn || wiki.summary || '', 220)) + ' ' +
+            '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' \u2192</a>' +
+            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' : '') + '</p>' +
           '</div>';
       }
 
@@ -1415,7 +1522,8 @@ License: MIT
         '<p class="gen">Generation ' + entry.gen + '</p>' +
         categoryBadgesHtml(entry.id) +
         cousinPillHtml(cInfo) +
-        wikiBlockHtml;
+        wikiBlockHtml +
+        storiesHtml(entry.id);
       applyCardPortrait(card, wiki, state.pictureById.get(entry.id));
       link.appendChild(card);
 
@@ -1583,7 +1691,7 @@ License: MIT
       id:personId,
       gen: closureNode ? closureNode.gen : null,
       code: closureNode ? closureNode.code : null,
-      role:role, year:year
+      role:role, year:year, placeId:placeId
     });
   }
 
@@ -1853,19 +1961,60 @@ License: MIT
     redrawForTime();
   });
   // Play: keep the start where it is and sweep the end year forward, so places accumulate over
-  // time and the spread of the family is visible. Takes about 12 seconds end to end.
+  // time and the spread of the family is visible. The speed menu sets how long a full sweep takes.
+  var mtSpeed = document.getElementById('mtSpeed'), mtStories = document.getElementById('mtStoriesBox');
+  function startPlayTimer(){
+    var d = mapTime.domain;
+    var seconds = parseInt(mtSpeed.value, 10) || 60;
+    var ticks = seconds * 4;                       // 4 steps a second
+    var yearsPerTick = Math.max(0.25, (d.hi - d.lo) / ticks);
+    var pos = mapTime.hi;
+    mapTime.storyFocus = null;
+    if(leafletMap) leafletMap.closePopup();
+    mapTime.playing = setInterval(function(){
+      var from = mapTime.hi;
+      pos = Math.min(d.hi, pos + yearsPerTick);
+      var to = Math.round(pos);
+      var stop = mtStories.checked ? nextStoryBetween(from, to) : null;
+      if(stop){
+        // pause on the year someone with an article was born or died, and open their place
+        mapTime.hi = stop.year;
+        stopPlaying();
+        mapTime.storyFocus = stop.ids;
+        mapTime.openPlaceIds = stop.placeIds;
+        redrawForTime();
+        return;
+      }
+      mapTime.hi = to;
+      if(mapTime.hi >= d.hi) stopPlaying();
+      redrawForTime();
+    }, 250);
+  }
+  // the earliest year in (from, to] when someone with a researched article was born or died on the map
+  function nextStoryBetween(from, to){
+    if(!lastMapArgs || to <= from) return null;
+    var best = null;
+    lastMapArgs.byPlace.forEach(function(p, placeId){
+      p.items.forEach(function(it){
+        var y = parseInt(it.year, 10);
+        if(!y || y <= from || y > to || !storyFor(it.id)) return;
+        if(mapTime.lo > mapTime.domain.lo && y < mapTime.lo) return;
+        if(!best || y < best.year) best = {year:y, ids:[it.id], placeIds:[placeId]};
+        else if(y === best.year && best.placeIds[0] === placeId) best.ids.push(it.id);
+      });
+    });
+    return best;
+  }
   mtPlay.addEventListener('click', function(){
     if(!mapTime.domain) return;
     if(mapTime.playing){ stopPlaying(); syncTimeUi(); return; }
     var d = mapTime.domain;
     if(!timeFilterActive() || mapTime.hi >= d.hi) mapTime.hi = Math.min(d.hi, mapTime.lo + 10);
-    var step = Math.max(1, Math.round((d.hi - mapTime.lo) / 120));
-    mapTime.playing = setInterval(function(){
-      mapTime.hi = Math.min(d.hi, mapTime.hi + step);
-      if(mapTime.hi >= d.hi) stopPlaying();
-      redrawForTime();
-    }, 100);
+    startPlayTimer();
     redrawForTime();
+  });
+  mtSpeed.addEventListener('change', function(){
+    if(mapTime.playing){ stopPlaying(); startPlayTimer(); syncTimeUi(); }
   });
 
   function renderMarkers(byPlace, fit, pending){
@@ -1906,7 +2055,7 @@ License: MIT
     updateYearLegend(range, shown.some(function(c){ return c.items.some(function(it){ return it.gen == null; }); }));
     shown.sort(function(a,b){ return b.radius - a.radius; }); // big circles underneath, small ones stay clickable
 
-    var bounds = [];
+    var bounds = [], toOpen = null;
     shown.forEach(function(c){
       var count = c.items.length;
       // a place is a "break" marker only if someone recorded there connects in by marriage/sibling
@@ -1924,12 +2073,14 @@ License: MIT
       var years = c.firstYear === null ? '' : (' · ' + c.firstYear + (c.lastYear !== c.firstYear ? '–' + c.lastYear : ''));
       marker.bindTooltip(escapeHtml(c.name) + ' — ' + count + (count===1?' record':' records') + years, {sticky:true, direction:'top', className:'place-tooltip'});
       // popup HTML is built only when opened (lists only the records inside the year window)
-      marker.bindPopup(function(){ return buildPlacePopupHtml(c); }, {maxWidth:260});
+      marker.bindPopup(function(){ return buildPlacePopupHtml(c); }, {maxWidth:340, autoPanPaddingTopLeft:[20, 240], autoPanPaddingBottomRight:[20, 110]});
       marker.addTo(markersLayer);
+      if(mapTime.openPlaceIds && c.items.some(function(it){ return mapTime.openPlaceIds.indexOf(it.placeId) >= 0; })) toOpen = marker;
       bounds.push([c.lat, c.lon]);
     });
 
     if(scoped) drawScopeLine();
+    if(toOpen){ mapTime.openPlaceIds = null; toOpen.openPopup(); }
 
     if(fit && bounds.length) leafletMap.fitBounds(bounds, {padding:[30,30], maxZoom:6});
     setMapStatus(byPlace, pending);
@@ -1978,18 +2129,45 @@ License: MIT
     }).addTo(scopeLineLayer);
   }
 
+  // the article summary (English when a translation is stored) for someone with a researched link, or null
+  function storyFor(id){
+    var w = personWiki(id);
+    if(!w || !w.url) return null;
+    return w;
+  }
   function buildPlacePopupHtml(c){
-    var sorted = c.items.slice().sort(function(a,b){ return (a.gen==null?999:a.gen) - (b.gen==null?999:b.gen); });
+    var focus = mapTime.storyFocus;
+    var sorted = c.items.slice().sort(function(a,b){
+      // the person the playback paused for comes first, then people with an article, then by generation
+      var fa = focus && focus.indexOf(a.id) >= 0 ? 0 : 1, fb = focus && focus.indexOf(b.id) >= 0 ? 0 : 1;
+      if(fa !== fb) return fa - fb;
+      var sa = storyFor(a.id) ? 0 : 1, sb = storyFor(b.id) ? 0 : 1;
+      if(sa !== sb) return sa - sb;
+      return (a.gen==null?999:a.gen) - (b.gen==null?999:b.gen);
+    });
     var shown = sorted.slice(0, 14);
     var rows = shown.map(function(it){
       var label = it.gen == null ? 'Connected by marriage' : (it.gen === 0 ? 'Starting person' : relationTerm(it.gen, it.code[it.code.length-1]));
       var verb = it.role === 'birth' ? 'Born' : 'Died';
       var year = it.year ? ' ' + escapeHtml(String(it.year)) : '';
-      return '<li><a href="#" class="place-person-link" data-id="' + it.id + '">' + escapeHtml(personLabel(it.id)) + '</a>' +
-        '<span class="meta">' + verb + year + ' \u00b7 ' + label + '</span></li>';
+      var w = storyFor(it.id), extra = '';
+      if(w){
+        var pic = pictureInfo(it.id);
+        var text = w.summaryEn || w.summary || '';
+        extra = '<div class="pp-story">' +
+          (pic ? '<img class="pp-thumb" src="' + escapeHtml(pic.src) + '" alt="" loading="lazy">' : '') +
+          (text ? '<p>' + escapeHtml(truncateText(text, 260)) + '</p>' : '') +
+          '<a class="pp-more" href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">' +
+            escapeHtml(w.title || linkSiteName(w)) + ' \u2192</a>' +
+          (w.translated ? '<span class="pp-note">Translated from the ' + escapeHtml(LANG_NAMES[w.translated] || w.translated) + ' article</span>' : '') +
+        '</div>';
+      }
+      return '<li' + (w ? ' class="has-story"' : '') + '><a href="#" class="place-person-link" data-id="' + it.id + '">' + escapeHtml(personLabel(it.id)) + '</a>' +
+        '<span class="meta">' + verb + year + ' \u00b7 ' + label + '</span>' + extra + '</li>';
     }).join('');
     var more = sorted.length > shown.length ? '<li class="meta">+' + (sorted.length - shown.length) + ' more\u2026</li>' : '';
-    return '<div class="place-popup"><p class="place-popup-name">' + escapeHtml(c.name) + '</p><ul>' + rows + more + '</ul></div>';
+    var wide = shown.some(function(it){ return storyFor(it.id); });
+    return '<div class="place-popup' + (wide ? ' wide' : '') + '"><p class="place-popup-name">' + escapeHtml(c.name) + '</p><ul>' + rows + more + '</ul></div>';
   }
 
   // ---------------- "how are we connected" — shortest path via blood + marriage ----------------
@@ -2114,7 +2292,8 @@ License: MIT
         'this person may sit beyond that, or only connect through marriage. Try \u201cThrough marriage.\u201d</p>';
       return;
     }
-    state.findPathIds = result.chainIds.map(function(e){ return e.id; });
+    // the automatic opening pick doesn't narrow the map; a person you choose does
+    state.findPathIds = state.findAuto ? null : result.chainIds.map(function(e){ return e.id; });
     state.mapDirty = true;
     findContent.innerHTML = '<div id="findChainHeader" class="chain-header"></div><div id="findChainBody" class="chain-body"></div>';
     document.getElementById('findChainHeader').innerHTML = chainHeaderHtml(targetId, result.node);
@@ -2123,12 +2302,13 @@ License: MIT
 
   function renderFindMarriage(targetId){
     var path = findConnectionPath(targetId);
-    state.findPathIds = path ? path.map(function(s){ return s.id; }) : null;
+    state.findPathIds = (path && !state.findAuto) ? path.map(function(s){ return s.id; }) : null;
     state.mapDirty = true;
     renderMarriagePathInto(findContent, path);
   }
 
-  function selectFindPerson(id, name){
+  function selectFindPerson(id, name, auto){
+    state.findAuto = !!auto;
     state.findTargetId = id;
     findInput.value = name;
     findResults.innerHTML = '';
@@ -2165,12 +2345,14 @@ License: MIT
 
   findModeDirect.addEventListener('click', function(){
     if(state.findTargetId === null) return;
+    state.findAuto = false;
     findModeDirect.classList.add('active');
     findModeMarriage.classList.remove('active');
     renderFindDirect(state.findTargetId);
   });
   findModeMarriage.addEventListener('click', function(){
     if(state.findTargetId === null) return;
+    state.findAuto = false;
     findModeMarriage.classList.add('active');
     findModeDirect.classList.remove('active');
     renderFindMarriage(state.findTargetId);
@@ -2182,7 +2364,7 @@ License: MIT
   // server — this HTML never needs to change. Falls back silently to the manual upload panel
   // above if none of the files are found (e.g. opening this file directly from disk, where
   // fetch() of local files is blocked by the browser).
-  var AUTO_LOAD_FILES = ['people.csv','families.csv','children.csv','events.csv','places.csv','summaries.csv','research_links.csv','pictures.csv','cousin_marriages.csv','places_geo.csv','categories.csv'];
+  var AUTO_LOAD_FILES = ['people.csv','families.csv','children.csv','events.csv','places.csv','summaries.csv','research_links.csv','pictures.csv','cousin_marriages.csv','places_geo.csv','categories.csv','stories.csv','story_sources.csv'];
   function autoLoadData(onDone){
     var found = 0, errors = [], pending = AUTO_LOAD_FILES.length;
     AUTO_LOAD_FILES.forEach(function(name){
