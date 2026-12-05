@@ -330,6 +330,24 @@ License: MIT
   .story-body{margin:6px 0 4px; line-height:1.55; white-space:normal;}
   .story-src-h{margin:6px 0 2px; font-size:11px; font-weight:700; color:#4A6178;}
   .story-srcs{margin:0 0 4px; padding-left:16px; font-size:11.5px;}
+  .read-article{display:inline-block; margin:4px 0 0; padding:3px 9px; border:1px solid var(--father); border-radius:12px; background:transparent;
+    color:var(--father); font-family:var(--sans); font-size:11px; font-weight:600; cursor:pointer;}
+  .read-article:hover{background:var(--father); color:#fff;}
+  #articleReader{position:fixed; inset:0; z-index:5000; display:none; background:#0b1520b3; padding:4vh 16px; overflow:auto;}
+  #articleReader.open{display:block;}
+  #articleReader .ar-box{max-width:720px; margin:0 auto; background:var(--paper); color:var(--paper-text); border-radius:4px;
+    box-shadow:0 10px 40px #0008; padding:28px 34px 34px; position:relative;}
+  #articleReader .ar-close{position:sticky; top:0; float:right; margin:-10px -16px 0 0; width:34px; height:34px; border:none; border-radius:50%;
+    background:var(--paper-deep); color:var(--paper-text); font-size:20px; line-height:34px; cursor:pointer;}
+  #articleReader h2{font-family:var(--serif); font-size:27px; font-weight:500; margin:0 0 4px; line-height:1.2;}
+  #articleReader .ar-meta{font-family:var(--sans); font-size:12px; color:#5A6F84; margin:0 0 18px; line-height:1.5;}
+  #articleReader .ar-meta a{color:var(--father);}
+  #articleReader .ar-body{font-family:var(--serif); font-size:16px; line-height:1.65;}
+  #articleReader .ar-body h3{font-family:var(--sans); font-size:15px; font-weight:600; margin:22px 0 6px; color:var(--father-deep);}
+  #articleReader .ar-body h4{font-family:var(--sans); font-size:13.5px; font-weight:600; margin:16px 0 4px; color:var(--father);}
+  #articleReader .ar-body p{margin:0 0 10px;}
+  #articleReader .ar-foot{margin-top:22px; padding-top:12px; border-top:1px solid #00000018; font-family:var(--sans); font-size:11.5px; color:#5A6F84; line-height:1.5;}
+  @media (max-width:600px){ #articleReader{padding:0;} #articleReader .ar-box{border-radius:0; padding:20px 18px 28px; min-height:100%;} }
   .pp-story{margin:6px 0 2px; overflow:hidden; font-size:12px; line-height:1.45; color:var(--paper-text);}
   .pp-story p{margin:0 0 4px;}
   .pp-thumb{float:left; width:56px; height:68px; object-fit:cover; object-position:top; margin:2px 8px 4px 0; border-radius:2px; background:#eee;}
@@ -1516,7 +1534,8 @@ License: MIT
             '<p><span class="wiki-conf">' + escapeHtml(conf.label) + (wiki.title ? ' \u00b7 ' + escapeHtml(wiki.title) : '') + '</span>' +
             escapeHtml(truncateText(wiki.summaryEn || wiki.summary || '', 220)) + ' ' +
             '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' \u2192</a>' +
-            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' : '') + '</p>' +
+            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' +
+              '<button type="button" class="read-article" data-id="' + entry.id + '">Read the full article in English</button>' : '') + '</p>' +
           '</div>';
       }
 
@@ -2173,6 +2192,92 @@ License: MIT
     }).addTo(scopeLineLayer);
   }
 
+  // ---------------- full English translations of non-English articles ----------------
+  // articles.csv is only fetched the first time someone opens an article, so the page stays quick to load.
+  var articleCache = null, articleLoading = null;
+  function loadArticles(){
+    if(articleCache) return Promise.resolve(articleCache);
+    if(articleLoading) return articleLoading;
+    articleLoading = fetch('articles.csv', {cache:'no-store'}).then(function(res){
+      if(!res.ok) throw new Error('not found');
+      return res.text();
+    }).then(function(text){
+      var map = new Map();
+      Papa.parse(text, {header:true, skipEmptyLines:true}).data.forEach(function(r){
+        var id = parseInt(r.person_id, 10);
+        if(id && r.english_text) map.set(id, r);
+      });
+      articleCache = map;
+      return map;
+    }).catch(function(err){ articleLoading = null; throw err; });
+    return articleLoading;
+  }
+  // the stored text uses Wikipedia-style "== Heading ==" lines; everything else is paragraphs
+  function articleBodyHtml(text){
+    return text.replace(/\r/g, '').split('\n').map(function(line){
+      line = line.trim();
+      if(!line) return '';
+      var m = line.match(/^(={2,4})\s*(.*?)\s*=+$/);
+      if(m) return m[1].length === 2 ? '<h3>' + escapeHtml(m[2]) + '</h3>' : '<h4>' + escapeHtml(m[2]) + '</h4>';
+      return '<p>' + escapeHtml(line) + '</p>';
+    }).join('');
+  }
+  var articleReader = null;
+  function ensureArticleReader(){
+    if(articleReader) return articleReader;
+    articleReader = document.createElement('div');
+    articleReader.id = 'articleReader';
+    articleReader.setAttribute('role', 'dialog');
+    articleReader.setAttribute('aria-modal', 'true');
+    articleReader.innerHTML = '<div class="ar-box"><button type="button" class="ar-close" aria-label="Close">×</button><div class="ar-content"></div></div>';
+    document.body.appendChild(articleReader);
+    articleReader.addEventListener('click', function(e){
+      if(e.target === articleReader || e.target.closest('.ar-close')) closeArticle();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && articleReader.classList.contains('open')) closeArticle();
+    });
+    return articleReader;
+  }
+  function closeArticle(){
+    if(!articleReader) return;
+    articleReader.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function openArticle(id){
+    var reader = ensureArticleReader();
+    var content = reader.querySelector('.ar-content');
+    var w = personWiki(id);
+    content.innerHTML = '<h2>' + escapeHtml(personLabel(id)) + '</h2><p class="ar-meta">Loading the article…</p>';
+    reader.classList.add('open');
+    reader.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    loadArticles().then(function(map){
+      var a = map.get(id);
+      if(!a){ content.querySelector('.ar-meta').textContent = 'The full article isn’t available for this person yet.'; return; }
+      var lang = LANG_NAMES[a.lang] || a.lang;
+      var src = '<a href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener">“' + escapeHtml(a.title) + '” on ' + escapeHtml(lang) + ' Wikipedia</a>';
+      content.innerHTML =
+        '<h2>' + escapeHtml(a.title || personLabel(id)) + '</h2>' +
+        '<p class="ar-meta">English translation of ' + src + '. Machine translation by AI — check the original for anything important.</p>' +
+        '<div class="ar-body">' + articleBodyHtml(a.english_text) + '</div>' +
+        '<p class="ar-foot">Original article by Wikipedia contributors' + (a.revision_id ? ' (revision ' + escapeHtml(a.revision_id) + ')' : '') +
+          ', licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. ' +
+          'This translation is a derivative work shared under the same licence. Notes, references and images from the original are not included.</p>';
+    }).catch(function(){
+      content.querySelector('.ar-meta').innerHTML = 'Couldn’t load the article here.' +
+        (w && w.url ? ' <a href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">Read the original →</a>' : '');
+    });
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('.read-article');
+    if(!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(mapTime.resumeLeft > 0) cancelStoryResume(); // reading pauses the map playback for good
+    openArticle(parseInt(btn.getAttribute('data-id'), 10));
+  });
+
   // the article summary (English when a translation is stored) for someone with a researched link, or null
   function storyFor(id){
     var w = personWiki(id);
@@ -2203,7 +2308,8 @@ License: MIT
           (text ? '<p>' + escapeHtml(truncateText(text, 260)) + '</p>' : '') +
           '<a class="pp-more" href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">' +
             escapeHtml(w.title || linkSiteName(w)) + ' \u2192</a>' +
-          (w.translated ? '<span class="pp-note">Translated from the ' + escapeHtml(LANG_NAMES[w.translated] || w.translated) + ' article</span>' : '') +
+          (w.translated ? '<span class="pp-note">Translated from the ' + escapeHtml(LANG_NAMES[w.translated] || w.translated) + ' article</span>' +
+            '<button type="button" class="read-article" data-id="' + it.id + '">Read the full article in English</button>' : '') +
         '</div>';
       }
       return '<li' + (w ? ' class="has-story"' : '') + '><a href="#" class="place-person-link" data-id="' + it.id + '">' + escapeHtml(personLabel(it.id)) + '</a>' +
