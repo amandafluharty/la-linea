@@ -11325,3 +11325,7 @@ FamilyID,FatherID,MotherID,Relationship
 21530,26513,0,married
 21532,0,26517,married
 21547,26558,0,married
+21548,26565,26566,married
+21549,10849,26567,married
+21550,10849,26568,married
+21551,10849,0,married

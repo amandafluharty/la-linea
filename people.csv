@@ -10777,7 +10777,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 10846,Leonor,de Arellano y Manrique de Lara,Female,1378,,L2PB-53D
 10847,Ines,de Mendoza y Rojas,Female,1425,,G3K5-G7V
 10848,María,Hurtado Mendoza Rojas,Female,1430,,GDKW-TWM
-10849,Juan V,Hurtado de Mendoza y Castilla,Male,1382,,LQ5N-T8Y
+10849,Juan V,Hurtado de Mendoza y Castilla,Male,1350,,LQ5N-T8Y
 10850,María,de Gaona,Female,1390,,LKQJ-C8Z
 10851,Ruy,Díaz de Mendoza Rojas,Male,1425,,G96T-TWR
 10852,Lope,de Rojas,Male,1375,,LKQJ-CW5
@@ -26359,3 +26359,9 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26562,Hernando,Colón,Male,1488,,
 26563,Diego,Colón y Pravia,Male,1551,,
 26564,Francisca,Colón y Pravia,Female,1552,,
+26565,Juan,Hurtado de Mendoza,Male,,,
+26566,María,de Castilla,Female,,,
+26567,Mencía,de Mendoza,Female,,,
+26568,María,de Luna,Female,,,
+26569,Ruy,Díaz de Mendoza y Arellano,Male,,,
+26570,María,de Mendoza,Female,,,
