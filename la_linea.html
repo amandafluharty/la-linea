@@ -470,6 +470,8 @@ License: MIT
   .tnode .tn-cousin{cursor:help;}
   .tnode .tn-cat{display:inline-flex; color:var(--cat); cursor:help;}
   .tnode .tn-cat .cat-icon{width:13px; height:13px;}
+  .tnode .tn-id{font-variant-numeric:tabular-nums; color:#8FA3B5; user-select:all;}
+  .tree-pid{font-family:var(--sans); font-size:12px; font-weight:600; color:#7E93A5; user-select:all; font-variant-numeric:tabular-nums;}
   .tnode .tn-anc{font-weight:600; color:var(--father-deep); cursor:help;}
   .tpill{position:absolute; height:20px; padding:0 8px; border-radius:10px; border:1px solid var(--gold); background:var(--app-bg-2);
     color:var(--gold-soft); font-family:var(--sans); font-size:10.5px; font-weight:600; line-height:18px; white-space:nowrap; cursor:pointer;}
@@ -2853,9 +2855,9 @@ License: MIT
       if(n.role === 'spouse' && n.before) tags.push('<span class="tn-anc" title="' + countText(n.before) + ' known ancestor' + (n.before === 1 ? '' : 's') + ' — click to see their tree">↑' + countText(n.before) + '</span>');
       html.push('<div class="' + cls + '" style="' + style + '" data-id="' + n.id + '"' +
         (priv ? '' : ' tabindex="0" role="button"') +
-        ' title="' + escapeHtml(personLabel(n.id) + (sub ? ' — ' + sub : '')) + '">' +
+        ' title="' + escapeHtml(personLabel(n.id) + ' #' + n.id + (sub ? ' — ' + sub : '')) + '">' +
         '<p class="tn-name">' + escapeHtml(personLabel(n.id)) + '</p>' +
-        (sub ? '<p class="tn-sub">' + escapeHtml(sub) + '</p>' : '') +
+        '<p class="tn-sub"><span class="tn-id">#' + n.id + '</span>' + (sub ? ' · ' + escapeHtml(sub) : '') + '</p>' +
         (tags.length ? '<span class="tn-tags">' + tags.join('') + '</span>' : '') +
         '</div>');
       // records beyond the edge of the view: earlier generations to the right, later ones to the left
@@ -2895,7 +2897,7 @@ License: MIT
     if(!sibs.length){ treeSiblings.innerHTML = 'No brothers or sisters recorded.'; return; }
     treeSiblings.innerHTML = 'Brothers &amp; sisters: ' + sibs.map(function(s){
       var yr = personYearRange(s);
-      return '<button type="button" class="sib" data-id="' + s + '"' + (isPrivateLiving(s) ? ' disabled' : '') + '>' +
+      return '<button type="button" class="sib" data-id="' + s + '" title="#' + s + '"' + (isPrivateLiving(s) ? ' disabled' : '') + '>' +
         escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + categoryIconsHtml(s) + '</button>';
     }).join('');
   }
@@ -2907,7 +2909,7 @@ License: MIT
     var card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
-      '<p class="name">' + escapeHtml(personLabel(id)) + '</p>' +
+      '<p class="name">' + escapeHtml(personLabel(id)) + ' <span class="tree-pid" title="Person ID in the database">#' + id + '</span></p>' +
       (rel ? '<p class="tree-rel-root">' + escapeHtml(rel) + '</p>' : '') +
       (vitals.birth ? '<p class="years">' + escapeHtml(vitals.birth) + '</p>' : '') +
       (vitals.death ? '<p class="years">' + escapeHtml(vitals.death) + '</p>' : '') +
@@ -3015,7 +3017,7 @@ License: MIT
     matches.forEach(function(m){
       var li = document.createElement('li');
       var yr = personYearRange(m.id);
-      li.innerHTML = '<span>' + escapeHtml(m.name || '(unnamed)') + '</span><span class="meta">' + escapeHtml(yr || '#' + m.id) + '</span>';
+      li.innerHTML = '<span>' + escapeHtml(m.name || '(unnamed)') + '</span><span class="meta">' + escapeHtml((yr ? yr + ' · ' : '') + '#' + m.id) + '</span>';
       li.addEventListener('click', function(){
         treeInput.value = '';
         treeResults.innerHTML = '';
