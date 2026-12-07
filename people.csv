@@ -26359,7 +26359,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26562,Hernando,Colón,Male,1488,,
 26563,Diego,Colón y Pravia,Male,1551,,
 26564,Francisca,Colón y Pravia,Female,1552,,
-26565,Juan,Hurtado de Mendoza,Male,,,
+26565,Juan,Hurtado de Mendoza,Male,1329,,
 26566,María,de Castilla,Female,,,
 26567,Mencía,de Mendoza,Female,,,
 26568,María,de Luna,Female,,,
@@ -26367,3 +26367,4 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26570,María,de Mendoza,Female,,,
 26571,Cristóbal,Porcallo de Figueroa,Male,,,
 26572,Lorenzo,Gómez Juárez de Figueroa,Male,,,
+26573,Juan,Hurtado de Mendoza,Male,,,
