@@ -45537,4 +45537,5 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,1543,Death,1747-07-20,,385,Will presented 20 Jul 1747; died before that date. Single.
 0,26577,Birth,1731,,781,"Age 22 in Oct 1753; ""originario de Zacatecas"""
 1,157,Marriage,1753-10-19,,385,Pre-marriage file (información matrimonial) opened 19 Oct 1753; the wedding entry itself not yet found
-0,26582,Death,1752-08,,385,About 14 months before Oct 1753; buried in the Parras parish church
+0,26582,Burial,1752-08-13,,385,Buried in the parish church of Santa María de las Parras; age 30; mulata libre
+0,26582,Birth,1722,,0,"Age 30 at her burial, 13 Aug 1752"
