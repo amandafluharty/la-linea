@@ -45531,3 +45531,6 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,26565,Birth,1329,,0,
 0,26565,Death,1404,,2455,Died soon after making his will on 22 Nov 1404.
 0,26573,Death,1367,,4833,Killed at the battle of Nájera.
+0,26576,Birth,1852,,263,Year from the Ancestry tree; probably from his age at death.
+0,26576,Christen,1859-05-06,,263,
+0,26576,Death,1935-10-19,,1030,
