@@ -414,7 +414,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 418,Hilario,Valdez Pena,Male,1828,,L7BR-5GJ
 419,Apolinario,Cantu,Male,1813,,KNVW-RRZ
 420,Juana Dominga,Cano,Female,1731,,MT3K-NCD
-421,Jose Maria Joaquin Vitorino,"Alvarado, Herrada",Male,1740,,GVV2-1FP
+421,Jose Maria Joaquin Vitorino,"Alvarado, Rada",Male,1740,,GVV2-1FP
 422,Jose Andres,Alvarado Escamilla,Male,1800,,2H27-HVD
 423,Jose De Jesus,Alvarado,Male,1787,,M2HW-84X
 424,Jose Joaquin,Escamilla Treviño,Male,1730,,MPBW-R4M
@@ -676,7 +676,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 681,Antonia,Gertrudis,Female,,,GSR9-Z7C
 682,Juan,Matheo,Male,,,GSR9-ZVT
 683,Maria Victoriana,Martínez Quintanilla,Female,1850,,K224-Z3Z
-684,"Juana ""De Dios""",Herrada,Female,,,M775-SY5
+684,"Juana ""De Dios""",de Rada,Female,,,M775-SY5
 685,Maria Estefana,Albarado,Female,1837,,MLZW-GJQ
 686,Jose Cayetano,Escamilla Benavides,Male,,,GXMJ-L62
 687,Maria Rosalia,Escamilla Benavides,Female,1771,,2H27-HJG
@@ -26371,3 +26371,4 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26574,Berenguela,,Female,,,
 26575,Hurtado Díaz,de Mendoza,Male,,,
 26576,Marcelino,Alvarado Valdez,Male,1852,,
+26577,José Joaquín,Alvarado,Male,,,
