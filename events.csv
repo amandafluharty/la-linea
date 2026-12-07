@@ -45534,4 +45534,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,26576,Birth,1852,,263,Year from the Ancestry tree; probably from his age at death.
 0,26576,Christen,1859-05-06,,263,
 0,26576,Death,1935-10-19,,1030,
-0,1543,Death,1747-07,,385,Will presented 20 Jul 1747; died before that date. Single.
+0,1543,Death,1747-07-20,,385,Will presented 20 Jul 1747; died before that date. Single.
+0,26577,Birth,1731,,781,"Age 22 in Oct 1753; ""originario de Zacatecas"""
+1,157,Marriage,1753-10-19,,385,Pre-marriage file (información matrimonial) opened 19 Oct 1753; the wedding entry itself not yet found
+0,26582,Death,1752-08,,385,About 14 months before Oct 1753; buried in the Parras parish church
