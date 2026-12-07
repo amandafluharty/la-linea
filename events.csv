@@ -45539,3 +45539,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 1,157,Marriage,1753-10-19,,385,Pre-marriage file (información matrimonial) opened 19 Oct 1753; the wedding entry itself not yet found
 0,26582,Burial,1752-08-13,,385,Buried in the parish church of Santa María de las Parras; age 30; mulata libre
 0,26582,Birth,1722,,0,"Age 30 at her burial, 13 Aug 1752"
+0,1042,Burial,1718-03-26,,385,Buried in the parish church of Santa María de las Parras
+0,1543,Burial,1747-07-20,,385,"Buried in the parish church of Santa María de las Parras; español, single, age 40 or more"
+0,26583,Birth,1718,,762,"""Natural de la Ciudad de Durango""; living in Parras from about 1718"
+1,21557,Marriage,1733-11-16,,385,At the doors of the parish church of Santa María de las Parras
