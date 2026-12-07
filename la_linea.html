@@ -178,6 +178,9 @@ License: MIT
   .card .spouses{font-size:11.5px; color:#6B8093; margin:2px 0 0;}
   .card .spouses .spouse-name{color:var(--paper-text); font-weight:600;}
   .card .spouses .spouse-name[title]{cursor:help;}
+  .card .spouses .spouse-name.line-parent{text-decoration:underline; text-decoration-color:var(--mother); text-underline-offset:2px;}
+  .card .spouses .line-tag{display:inline-block; font-size:10px; font-weight:600; letter-spacing:.02em; color:#fff; background:var(--mother); border-radius:8px; padding:0 6px; margin-left:3px; vertical-align:1px;}
+  .card .spouses .line-tag.father{background:var(--father);}
   .cat-badges{margin:5px 0 0; display:flex; flex-wrap:wrap; gap:4px 12px; position:relative; z-index:1;}
   .cat-badge{
     display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:600; line-height:1;
@@ -1453,7 +1456,9 @@ License: MIT
   // "Married to ..." / "Partner of ..." lines for a card: everyone this person shares a family with as a
   // parent, with the marriage year when there is one (place in the hover text). Families marked
   // "partners" in the database (children together, never married) go on the "Partner of" line.
-  function spousesHtml(id){
+  // lineChildId (optional): the next person down the line on the Find chain. When this person has more than
+  // one spouse, the one who is that child's other parent gets a "mother of …" / "father of …" tag.
+  function spousesHtml(id, lineChildId){
     if(!state.spouseIndex){
       state.spouseIndex = new Map();
       state.familiesById.forEach(function(f, fid){
@@ -1467,17 +1472,34 @@ License: MIT
     var list = state.spouseIndex.get(id);
     if(!list || !list.length) return '';
     var seen = {}, married = [], partners = [];
-    list.forEach(function(s){
+    // the line child's other parent, when this person is one of that child's parents
+    var lineOther = null;
+    if(lineChildId != null && state.childToFamily.has(lineChildId)){
+      var lf = state.familiesById.get(state.childToFamily.get(lineChildId));
+      if(lf && (lf.father === id || lf.mother === id)) lineOther = lf.father === id ? lf.mother : lf.father;
+    }
+    var shown = list.filter(function(s){
       var p = state.people.get(s.id);
-      if(p && p.given === 'Private' && p.surname === '(living)') return;   // hidden on the public site
+      return !(p && p.given === 'Private' && p.surname === '(living)');
+    });
+    var distinct = {};
+    shown.forEach(function(s){ distinct[s.id] = true; });
+    var several = Object.keys(distinct).length > 1;
+    shown.forEach(function(s){
       if(seen[s.id]) return;
       seen[s.id] = true;
       var m = state.marriageByFamily && state.marriageByFamily.get(s.fam);
       var place = m && m.placeId ? state.placesById.get(m.placeId) : '';
       var when = m && m.year ? ' (m. ' + m.year + ')' : '';
-      var name = '<span class="spouse-name"' + (place ? ' title="Married in ' + escapeHtml(place) + '"' : '') + '>' +
+      var isLine = several && lineOther && s.id === lineOther;
+      var name = '<span class="spouse-name' + (isLine ? ' line-parent' : '') + '"' + (place ? ' title="Married in ' + escapeHtml(place) + '"' : '') + '>' +
         escapeHtml(personLabel(s.id)) + '</span>';
-      if(s.partners) partners.push(name); else married.push(name + when);
+      if(isLine){
+        var sp = state.people.get(s.id), kid = state.people.get(lineChildId);
+        var role = sp && /^f/i.test(sp.sex || '') ? 'mother' : (sp && /^m/i.test(sp.sex || '') ? 'father' : 'parent');
+        when += ' <span class="line-tag' + (role === 'father' ? ' father' : '') + '">' + role + ' of ' + escapeHtml((kid && kid.given) || personLabel(lineChildId)) + '</span>';
+      }
+      if(s.partners) partners.push(name + (isLine ? when : '')); else married.push(name + when);
     });
     return (married.length ? '<p class="spouses">Married to ' + married.join('; ') + '</p>' : '') +
            (partners.length ? '<p class="spouses">Partner of ' + partners.join('; ') + '</p>' : '');
@@ -1684,7 +1706,7 @@ License: MIT
         '<p class="rel">' + relHtml + '</p>' +
         (vitals.birth ? '<p class="years">' + vitals.birth + '</p>' : '') +
         (vitals.death ? '<p class="years">' + vitals.death + '</p>' : '') +
-        spousesHtml(entry.id) +
+        spousesHtml(entry.id, i > 0 ? chainIds[i-1].id : null) +
         '<p class="gen">Generation ' + entry.gen + '</p>' +
         categoryBadgesHtml(entry.id) +
         cousinPillHtml(cInfo) +
