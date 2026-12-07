@@ -440,6 +440,8 @@ License: MIT
     color:var(--paper); cursor:pointer; background:none; font:inherit; font-size:11.5px;}
   #treeSiblings .sib:hover{border-color:var(--gold); color:var(--gold-soft);}
   #treeSiblings .sib .yr{color:var(--muted); margin-left:4px;}
+  #treeSiblings .sib .tn-cat{display:inline-flex; vertical-align:-2px; margin-left:5px; color:var(--cat); filter:brightness(1.35); cursor:help;}
+  #treeSiblings .sib .tn-cat .cat-icon{width:13px; height:13px;}
   #treeMain{flex:1; display:flex; min-height:0; gap:0;}
   #treeScroll{flex:1; overflow:auto; position:relative; cursor:grab; min-width:0;}
   #treeScroll.panning{cursor:grabbing; user-select:none;}
@@ -2894,7 +2896,7 @@ License: MIT
     treeSiblings.innerHTML = 'Brothers &amp; sisters: ' + sibs.map(function(s){
       var yr = personYearRange(s);
       return '<button type="button" class="sib" data-id="' + s + '"' + (isPrivateLiving(s) ? ' disabled' : '') + '>' +
-        escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + '</button>';
+        escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + categoryIconsHtml(s) + '</button>';
     }).join('');
   }
 
