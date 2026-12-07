@@ -409,6 +409,99 @@ License: MIT
   details.panel[open] > summary{margin-bottom:10px;}
   details#cousinPanel{padding:10px 16px; background:none;}
   .conn-summary{font-size:13px; color:var(--muted); line-height:1.6; margin:0 0 16px; text-align:center;}
+
+  /* ---------------- family tree tab ---------------- */
+  #treeWrap{flex:1; display:none; flex-direction:column; overflow:hidden; min-height:0;}
+  #treeBar{flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:14px 32px 0;}
+  #treeSearchBox{position:relative; flex:1 1 240px; max-width:380px;}
+  #treeInput{
+    width:100%; padding:8px 12px; font-family:var(--sans); font-size:13.5px; border:none; border-radius:3px;
+    background:var(--paper); color:var(--paper-text); box-shadow:0 2px 8px rgba(0,0,0,0.25);
+  }
+  #treeInput:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  #treeSearchBox .resultlist{position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--paper); border-radius:3px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.3); z-index:30;}
+  #treeSearchBox .resultlist:empty{display:none;}
+  #treeSearchBox .resultlist li{color:var(--paper-text);}
+  #treeSearchBox .resultlist li .meta{color:#7E93A5;}
+  .treebtn{
+    font-family:var(--sans); font-size:12px; font-weight:600; padding:6px 12px; border-radius:16px;
+    border:1px solid var(--line); background:none; color:var(--paper); cursor:pointer; white-space:nowrap;
+  }
+  .treebtn:hover:not(:disabled){border-color:var(--gold); color:var(--gold-soft);}
+  .treebtn:disabled{opacity:.4; cursor:default;}
+  .treebtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .treegens{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;}
+  #treeGens{font-family:var(--sans); font-size:12px; padding:4px 6px; border-radius:3px; border:1px solid var(--line); background:var(--app-bg-2); color:var(--paper);}
+  .treezoom{display:flex; gap:4px;}
+  .treezoom .treebtn{width:30px; padding:6px 0; text-align:center;}
+  #treeSiblings{flex:0 0 auto; padding:10px 32px 0; font-size:12px; color:var(--muted); line-height:1.9; min-height:10px;}
+  #treeSiblings .sib{display:inline-block; margin:0 4px 0 0; padding:1px 9px; border-radius:11px; border:1px solid var(--line);
+    color:var(--paper); cursor:pointer; background:none; font:inherit; font-size:11.5px;}
+  #treeSiblings .sib:hover{border-color:var(--gold); color:var(--gold-soft);}
+  #treeSiblings .sib .yr{color:var(--muted); margin-left:4px;}
+  #treeMain{flex:1; display:flex; min-height:0; gap:0;}
+  #treeScroll{flex:1; overflow:auto; position:relative; cursor:grab; min-width:0;}
+  #treeScroll.panning{cursor:grabbing; user-select:none;}
+  #treeCanvas{position:relative; margin:0;}
+  #treeCanvas svg.tree-lines{position:absolute; left:0; top:0; pointer-events:none; overflow:visible;}
+  .tree-lines path{fill:none; stroke:#4C6A86; stroke-width:1.5;}
+  .tree-lines path.f{stroke:#6E93BA;}
+  .tree-lines path.m{stroke:var(--mother);}
+  .tree-lines path.kid{stroke:#8FA3B5;}
+  .tnode{
+    position:absolute; width:196px; height:56px; padding:7px 10px 6px 12px; border-radius:3px;
+    background:var(--paper); color:var(--paper-text); cursor:pointer; overflow:hidden;
+    border-left:4px solid #B9C8D4; box-shadow:0 1px 3px rgba(0,0,0,0.3);
+    transition:box-shadow .12s, transform .12s;
+  }
+  .tnode:hover{box-shadow:0 0 0 2px var(--gold), 0 2px 8px rgba(0,0,0,0.35);}
+  .tnode:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .tnode.male{border-left-color:var(--father);}
+  .tnode.female{border-left-color:var(--mother);}
+  .tnode.focus{box-shadow:0 0 0 3px var(--gold), 0 2px 10px rgba(0,0,0,0.4);}
+  .tnode.spouse{background:var(--paper-deep);}
+  .tnode .tn-name{font-family:var(--serif); font-size:13.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0;}
+  .tnode .tn-sub{font-size:10.5px; color:#6B8093; margin:2px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tnode .tn-tags{position:absolute; right:6px; bottom:4px; display:flex; gap:4px; align-items:center; font-size:10px; color:#6B8093;}
+  .tnode .tn-dup{background:#F3E3C3; color:#7A5410; border-radius:8px; padding:0 6px; font-weight:600; cursor:help;}
+  .tnode .tn-cousin{cursor:help;}
+  .tnode .tn-cat{display:inline-flex; color:var(--cat); cursor:help;}
+  .tnode .tn-cat .cat-icon{width:13px; height:13px;}
+  .tnode .tn-anc{font-weight:600; color:var(--father-deep); cursor:help;}
+  .tpill{position:absolute; height:20px; padding:0 8px; border-radius:10px; border:1px solid var(--gold); background:var(--app-bg-2);
+    color:var(--gold-soft); font-family:var(--sans); font-size:10.5px; font-weight:600; line-height:18px; white-space:nowrap; cursor:pointer;}
+  .tpill.after{transform:translateX(-100%);}
+  .tpill:hover{background:var(--gold); color:var(--ink);}
+  .tpill:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .tnode.hl{box-shadow:0 0 0 3px #D6A84F, 0 2px 8px rgba(0,0,0,0.35);}
+  .tnode.unknown{background:transparent; border:1.5px dashed #4C6A86; color:var(--muted); cursor:default; box-shadow:none;}
+  .tnode.unknown:hover{box-shadow:none;}
+  .tnode.unknown .tn-name{font-family:var(--sans); font-size:11.5px; font-style:italic; color:var(--muted);}
+  .tnode.unknown .tn-sub{color:#6F8BA3;}
+  .tree-collabel{position:absolute; font-size:10.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#6F8BA3; white-space:nowrap;}
+  #treeDetail{flex:0 0 340px; overflow-y:auto; padding:6px 24px 40px 8px;}
+  #treeDetail .card{margin-top:0;}
+  #treeDetail .tree-rel-root{font-size:12px; font-weight:600; color:var(--father-deep); margin:0 0 2px;}
+  .tree-actions{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; position:relative; z-index:1;}
+  .tree-actions button{font-family:var(--sans); font-size:11px; font-weight:600; padding:4px 10px; border-radius:12px; cursor:pointer;
+    border:1px solid var(--father); background:transparent; color:var(--father);}
+  .tree-actions button:hover{background:var(--father); color:#fff;}
+  .tree-note{font-size:11.5px; color:var(--muted); line-height:1.55; margin:14px 2px 0;}
+  .tree-note b{color:var(--paper); font-weight:600;}
+  .tree-jump{display:inline-block; margin:6px 0 0; padding:2px 9px; border:1px solid #00000022; border-radius:12px; background:transparent;
+    color:var(--father-deep); font-family:var(--sans); font-size:10.5px; font-weight:600; cursor:pointer; position:relative; z-index:1;}
+  .tree-jump:hover{background:var(--father); border-color:var(--father); color:#fff;}
+  @media (max-width:1100px){
+    #treeMain{flex-direction:column;}
+    #treeDetail{flex:none; padding:16px 32px 40px;}
+    #treeScroll{flex:none; height:62vh;}
+  }
+  @media (max-width:820px){
+    #treeWrap{flex:none; overflow:visible;}
+    #treeBar, #treeSiblings{padding-left:16px; padding-right:16px;}
+    #treeDetail{padding:16px;}
+  }
 </style>
 </head>
 <body>
@@ -496,6 +589,7 @@ License: MIT
 <div id="mainArea">
   <div id="viewTabs">
     <button id="tabFind" class="tabbtn active" type="button">Find anyone</button>
+    <button id="tabTree" class="tabbtn" type="button">Family tree</button>
     <button id="tabMap" class="tabbtn" type="button">Map of places</button>
   </div>
 
@@ -523,6 +617,34 @@ License: MIT
       </select>
       <label id="mtStories" title="While playing, pause on each person with an article and open their story"><input type="checkbox" id="mtStoriesBox" checked> Pause on stories</label>
       <button type="button" id="mtReset">Show all</button>
+    </div>
+  </div>
+
+  <div id="treeWrap">
+    <div id="treeBar">
+      <div id="treeSearchBox">
+        <input type="text" id="treeInput" placeholder="Jump to anyone in the file…" autocomplete="off" aria-label="Jump to a person in the tree">
+        <ul class="resultlist" id="treeResults"></ul>
+      </div>
+      <button type="button" class="treebtn" id="treeBack" title="Go back to the previous person" disabled>&#x2190; Back</button>
+      <button type="button" class="treebtn" id="treeHome" title="Center the tree on the starting person">Starting person</button>
+      <label class="treegens">Generations
+        <select id="treeGens" aria-label="Generations of ancestors to show">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+      <span class="treezoom">
+        <button type="button" class="treebtn" id="treeZoomOut" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="treebtn" id="treeZoomIn" aria-label="Zoom in">+</button>
+      </span>
+    </div>
+    <div id="treeSiblings"></div>
+    <div id="treeMain">
+      <div id="treeScroll"><div id="treeCanvas"></div></div>
+      <aside id="treeDetail"></aside>
     </div>
   </div>
 
@@ -729,7 +851,7 @@ License: MIT
     rows.forEach(function(r){
       var id = parseInt(r.PersonID,10);
       if(!id) return;
-      state.people.set(id, {given: (r.GivenName||'').trim(), surname: (r.Surname||'').trim()});
+      state.people.set(id, {given: (r.GivenName||'').trim(), surname: (r.Surname||'').trim(), sex: (r.Sex||'').trim().toLowerCase()});
     });
     state.have.people = true;
     markFile('fs-people');
@@ -1082,6 +1204,16 @@ License: MIT
         categoryIconSvg(st.icon) + escapeHtml(st.label) + '</span>';
     }).join('') + '</p>';
   }
+  // icon-only version for the small family-tree cards; the name and description are in the hover text
+  function categoryIconsHtml(personId){
+    var list = state.categoriesById && state.categoriesById.get(personId);
+    if(!list || !list.length) return '';
+    return list.map(function(c){
+      var st = CATEGORY_STYLE[c.id] || {label:c.name, color:'#5E7182', icon:'tag'};
+      var tip = c.name + (c.desc ? ' — ' + c.desc : '') + (c.note ? '\n' + c.note : '');
+      return '<span class="tn-cat" style="--cat:' + st.color + '" title="' + escapeHtml(tip) + '">' + categoryIconSvg(st.icon) + '</span>';
+    }).join('');
+  }
   function loadCousins(rows){
     state.cousinByCouple.clear();
     rows.forEach(function(r){
@@ -1198,6 +1330,8 @@ License: MIT
     searchResults.innerHTML = '';
 
     findRootName.textContent = label;
+    tree.focus = null;
+    tree.history = [];
     state.findTargetId = null;
     state.findPathIds = null;
     findInput.value = '';
@@ -1497,6 +1631,18 @@ License: MIT
     return '<h2>' + startLabel + ' \u2192 ' + targetLabel + '</h2><p>' + node.gen + ' generation' + (node.gen===1?'':'s') + ', ' + relationTerm(node.gen, node.code[node.code.length-1]).toLowerCase() + '</p>';
   }
 
+  function wikiSummaryHtml(wiki, id){
+    if(!wiki) return '';
+    var conf = confidenceInfo(wiki.confidence);
+    return '<div class="wiki-summary">' +
+        '<p><span class="wiki-conf">' + escapeHtml(conf.label) + (wiki.title ? ' · ' + escapeHtml(wiki.title) : '') + '</span>' +
+        escapeHtml(truncateText(wiki.summaryEn || wiki.summary || '', 220)) + ' ' +
+        '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' →</a>' +
+        (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' : '') +
+        readArticleButton(wiki, id) + '</p>' +
+      '</div>';
+  }
+
   function renderChainInto(container, chainIds){
     container.innerHTML = '';
     chainIds.forEach(function(entry, i){
@@ -1527,18 +1673,7 @@ License: MIT
       var vitals = personVitals(entry.id);
       var relHtml = isRoot ? 'Starting person' : relationTerm(entry.gen, entry.code[entry.code.length-1]);
 
-      var wikiBlockHtml = '';
-      if(wiki){
-        var conf = confidenceInfo(wiki.confidence);
-        wikiBlockHtml =
-          '<div class="wiki-summary">' +
-            '<p><span class="wiki-conf">' + escapeHtml(conf.label) + (wiki.title ? ' \u00b7 ' + escapeHtml(wiki.title) : '') + '</span>' +
-            escapeHtml(truncateText(wiki.summaryEn || wiki.summary || '', 220)) + ' ' +
-            '<a href="' + escapeHtml(wiki.url) + '" target="_blank" rel="noopener">' + escapeHtml(linkSiteName(wiki)) + ' \u2192</a>' +
-            (wiki.translated ? '<span class="wiki-tr">Translated from the ' + escapeHtml(LANG_NAMES[wiki.translated] || wiki.translated) + ' article</span>' : '') +
-            readArticleButton(wiki, entry.id) + '</p>' +
-          '</div>';
-      }
+      var wikiBlockHtml = wikiSummaryHtml(wiki, entry.id);
 
       card.innerHTML =
         '<p class="name">' + personLabel(entry.id) + '</p>' +
@@ -1550,7 +1685,8 @@ License: MIT
         categoryBadgesHtml(entry.id) +
         cousinPillHtml(cInfo) +
         wikiBlockHtml +
-        storiesHtml(entry.id);
+        storiesHtml(entry.id) +
+        '<button type="button" class="tree-jump" data-tree="' + entry.id + '">View in family tree</button>';
       applyCardPortrait(card, wiki, state.pictureById.get(entry.id));
       link.appendChild(card);
 
@@ -1620,8 +1756,11 @@ License: MIT
   function setView(which){
     tabMap.classList.toggle('active', which === 'map');
     tabFind.classList.toggle('active', which === 'find');
+    tabTree.classList.toggle('active', which === 'tree');
     mapWrap.style.display = which === 'map' ? 'block' : 'none';
     findWrap.style.display = which === 'find' ? 'flex' : 'none';
+    treeWrap.style.display = which === 'tree' ? 'flex' : 'none';
+    if(which === 'tree') showTree();
     if(which === 'map'){
       ensureMapInit();
       setTimeout(function(){ leafletMap.invalidateSize(); }, 30);
@@ -2453,6 +2592,448 @@ License: MIT
       container.appendChild(div);
     });
   }
+
+  // ---------------- family tree tab ----------------
+  // One person in the middle; their ancestors fan out to the right (father's side above, mother's
+  // below), spouses sit under them and children to the left. Click anyone to move the middle to them.
+  // Because of cousin marriages the same ancestor can turn up in more than one slot: those cards get
+  // an "×N" badge, and hovering one lights up every copy.
+  var TREE_W = 196, TREE_H = 56, TREE_COL = 244, TREE_ROW = 66, TREE_PAD = 36, TREE_PADX = 96, TREE_TOP = 30;
+  var TREE_COUNT_CAP = 5000;
+  var tabTree = document.getElementById('tabTree');
+  var treeWrap = document.getElementById('treeWrap');
+  var treeScroll = document.getElementById('treeScroll');
+  var treeCanvas = document.getElementById('treeCanvas');
+  var treeDetail = document.getElementById('treeDetail');
+  var treeSiblings = document.getElementById('treeSiblings');
+  var treeInput = document.getElementById('treeInput');
+  var treeResults = document.getElementById('treeResults');
+  var treeBack = document.getElementById('treeBack');
+  var treeHome = document.getElementById('treeHome');
+  var treeGens = document.getElementById('treeGens');
+  var tree = {focus: null, history: [], zoom: 1, parentFams: null};
+
+  tabTree.addEventListener('click', function(){ setView('tree'); });
+
+  function isPrivateLiving(id){
+    var p = state.people.get(id);
+    return !!(p && p.given === 'Private' && p.surname === '(living)');
+  }
+  function parentsOf(id){
+    var famId = state.childToFamily.get(id);
+    var fam = famId !== undefined ? state.familiesById.get(famId) : null;
+    return {famId: famId, father: fam ? fam.father : null, mother: fam ? fam.mother : null};
+  }
+  // families in which this person is a parent, in file order
+  function familiesAsParent(id){
+    if(!tree.parentFams){
+      tree.parentFams = new Map();
+      state.familiesById.forEach(function(f, fid){
+        [f.father, f.mother].forEach(function(pid){
+          if(!pid) return;
+          if(!tree.parentFams.has(pid)) tree.parentFams.set(pid, []);
+          tree.parentFams.get(pid).push(fid);
+        });
+      });
+    }
+    return tree.parentFams.get(id) || [];
+  }
+  // how many distinct known people lie above (ancestors) or below (descendants) someone, capped
+  function countAncestors(id){
+    var seen = new Set(), stack = [id];
+    while(stack.length && seen.size < TREE_COUNT_CAP){
+      var p = parentsOf(stack.pop());
+      [p.father, p.mother].forEach(function(x){ if(x && !seen.has(x) && x !== id){ seen.add(x); stack.push(x); } });
+    }
+    return seen.size;
+  }
+  function countDescendants(id){
+    var seen = new Set(), stack = [id];
+    while(stack.length && seen.size < TREE_COUNT_CAP){
+      familiesAsParent(stack.pop()).forEach(function(fid){
+        (state.familyChildren.get(fid) || []).forEach(function(k){ if(!seen.has(k) && k !== id){ seen.add(k); stack.push(k); } });
+      });
+    }
+    return seen.size;
+  }
+  function countText(n){ return n >= TREE_COUNT_CAP ? TREE_COUNT_CAP.toLocaleString() + '+' : n.toLocaleString(); }
+  function birthSortKey(id){
+    var ev = state.eventsByPerson.get(id) || {};
+    return parseInt(ev.birthYear, 10) || 99999;
+  }
+  function relationToRoot(id){
+    if(id === state.rootId) return 'Starting person';
+    var node = state.closure.get(id);
+    if(!node || !node.gen) return '';
+    return relationTerm(node.gen, node.code[node.code.length-1]) + ' of ' + personLabel(state.rootId);
+  }
+
+  function openTree(id){
+    if(id !== tree.focus && tree.focus !== null) tree.history.push(tree.focus);
+    tree.focus = id;
+    setView('tree');
+  }
+  function setTreeFocus(id){
+    if(id === tree.focus || !state.people.has(id) || isPrivateLiving(id)) return;
+    if(tree.focus !== null) tree.history.push(tree.focus);
+    if(tree.history.length > 200) tree.history.shift();
+    tree.focus = id;
+    renderTree();
+  }
+  function showTree(){
+    if(tree.focus === null || !state.people.has(tree.focus)){
+      tree.focus = (state.findTargetId !== null && !state.findAuto) ? state.findTargetId : state.rootId;
+    }
+    renderTree();
+  }
+
+  function treeColumnLabel(g){
+    if(g === -1) return 'Children';
+    if(g === 0) return '';
+    if(g === 1) return 'Parents';
+    if(g === 2) return 'Grandparents';
+    if(g === 3) return 'Great-grandparents';
+    return (ORD[g-2] || (g-2)+'th') + ' great-grandparents';
+  }
+
+  function renderTree(){
+    var focus = tree.focus;
+    if(focus === null) return;
+    var maxGens = parseInt(treeGens.value, 10) || 4;
+
+    // how deep the known ancestry actually goes (up to maxGens), so a short line doesn't leave a huge empty canvas
+    function knownDepth(id, g){
+      if(g >= maxGens) return g;
+      var p = parentsOf(id), d = g;
+      if(p.father) d = Math.max(d, knownDepth(p.father, g+1));
+      if(p.mother) d = Math.max(d, knownDepth(p.mother, g+1));
+      return d;
+    }
+    var depth = knownDepth(focus, 0);
+    var gens = Math.max(depth, 1);   // with no parents at all, still show the two "not yet found" boxes
+    var totalH = Math.max(Math.pow(2, gens) * TREE_ROW, TREE_ROW * 2);
+
+    var nodes = [], edges = [];
+    function slotY(g, i){ return (i + 0.5) * totalH / Math.pow(2, g) - TREE_H/2; }
+
+    function place(id, g, i, role){
+      var n = {id:id, x:g*TREE_COL, y:slotY(g,i), g:g, role:role};
+      nodes.push(n);
+      if(id === null) return n;
+      if(g >= gens) return n;
+      var p = parentsOf(id);
+      if(p.father || p.mother || g < depth || g === 0){
+        var fN = place(p.father || null, g+1, i*2, 'father');
+        var mN = place(p.mother || null, g+1, i*2+1, 'mother');
+        edges.push({from:n, to:fN, cls:'f'});
+        edges.push({from:n, to:mN, cls:'m'});
+      }
+      return n;
+    }
+    // "not yet found" boxes only where the person next to them is known
+    var focusNode = place(focus, 0, 0, 'focus');
+    nodes = nodes.filter(function(n){
+      if(n.id !== null) return true;
+      return edges.some(function(e){ return e.to === n && e.from.id !== null; });
+    });
+    edges = edges.filter(function(e){ return nodes.indexOf(e.to) !== -1 && e.from.id !== null; });
+    // the last column: how many more known ancestors lie beyond what's drawn?
+    nodes.forEach(function(n){
+      if(n.id === null || n.g !== gens || n.g === 0) return;
+      n.before = countAncestors(n.id);
+    });
+
+    // spouses under the focus card, children to the left grouped by family
+    var famIds = familiesAsParent(focus).slice();
+    var spouseNodes = [], kidGroups = [];
+    var sy = focusNode.y + TREE_H + 16;
+    famIds.forEach(function(fid){
+      var f = state.familiesById.get(fid);
+      var other = f.father === focus ? f.mother : f.father;
+      var kids = (state.familyChildren.get(fid) || []).slice().sort(function(a,b){ return birthSortKey(a) - birthSortKey(b); });
+      var anchor = focusNode;
+      if(other){
+        var m = state.marriageByFamily && state.marriageByFamily.get(fid);
+        var sn = {id:other, x:0, y:sy, g:0, role:'spouse', fam:fid, partners:!!f.partners, marYear: m && m.year, before: countAncestors(other)};
+        spouseNodes.push(sn);
+        nodes.push(sn);
+        anchor = sn;
+        sy += TREE_H + 10;
+      }
+      if(kids.length) kidGroups.push({fam:fid, other:other, kids:kids, anchor:anchor});
+    });
+    var kidCount = 0;
+    kidGroups.forEach(function(gp){ kidCount += gp.kids.length; });
+    if(kidCount){
+      var blockTop = focusNode.y, blockBottom = (spouseNodes.length ? spouseNodes[spouseNodes.length-1].y : focusNode.y) + TREE_H;
+      var kidsH = kidCount * (TREE_H + 8) + (kidGroups.length - 1) * 22 + (kidGroups.length > 1 ? kidGroups.length * 16 : 0);
+      var ky = (blockTop + blockBottom) / 2 - kidsH / 2;
+      kidGroups.forEach(function(gp, gi){
+        if(kidGroups.length > 1){
+          gp.labelY = ky;
+          ky += 16;
+        }
+        gp.kids.forEach(function(kid){
+          var kn = {id:kid, x:-TREE_COL, y:ky, g:-1, role:'child', after: countDescendants(kid)};
+          nodes.push(kn);
+          edges.push({from:gp.anchor, to:kn, cls:'kid', left:true, lane:gi});
+          ky += TREE_H + 8;
+        });
+        ky += 22;
+      });
+    }
+
+    // copies of the same person (pedigree collapse from cousin marriages)
+    var counts = new Map();
+    nodes.forEach(function(n){ if(n.id !== null) counts.set(n.id, (counts.get(n.id)||0) + 1); });
+
+    // shift everything so the top-left is at (PAD, TOP+PAD)
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    nodes.forEach(function(n){
+      minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+      maxX = Math.max(maxX, n.x + TREE_W); maxY = Math.max(maxY, n.y + TREE_H);
+    });
+    kidGroups.forEach(function(gp){ if(gp.labelY !== undefined) minY = Math.min(minY, gp.labelY); });
+    var dx = TREE_PADX - minX, dy = TREE_PAD + TREE_TOP - minY;
+    nodes.forEach(function(n){ n.x += dx; n.y += dy; });
+    kidGroups.forEach(function(gp){ if(gp.labelY !== undefined) gp.labelY += dy; });
+    var width = maxX - minX + TREE_PADX*2, height = maxY - minY + TREE_PAD*2 + TREE_TOP;
+
+    // ---- draw ----
+    var html = [];
+    var cols = {};
+    nodes.forEach(function(n){ cols[n.g] = n.x; });
+    Object.keys(cols).forEach(function(g){
+      var label = treeColumnLabel(parseInt(g,10));
+      if(label) html.push('<div class="tree-collabel" style="left:' + cols[g] + 'px; top:' + (TREE_PAD - 6) + 'px;">' + escapeHtml(label) + '</div>');
+    });
+    kidGroups.forEach(function(gp){
+      if(gp.labelY === undefined) return;
+      var who = gp.other ? 'with ' + personLabel(gp.other) : 'other parent unknown';
+      html.push('<div class="tree-collabel" style="left:' + (nodes[0].x - TREE_COL) + 'px; top:' + gp.labelY + 'px; text-transform:none; letter-spacing:0; font-weight:500; max-width:' + TREE_W + 'px; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(who) + '</div>');
+    });
+
+    var paths = edges.map(function(e){
+      var a = e.from, b = e.to;
+      if(e.left){
+        var x1 = a.x, y1 = a.y + TREE_H/2, x2 = b.x + TREE_W, y2 = b.y + TREE_H/2;
+        var mx = x2 + (x1 - x2) / 2 - (e.lane||0) * 6;
+        return '<path class="kid" d="M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + x2 + '"/>';
+      }
+      var sx = a.x + TREE_W, sy2 = a.y + TREE_H/2, ex = b.x, ey = b.y + TREE_H/2, m2 = sx + (ex - sx) / 2;
+      return '<path class="' + e.cls + '" d="M' + sx + ' ' + sy2 + ' H' + m2 + ' V' + ey + ' H' + ex + '"/>';
+    });
+    html.push('<svg class="tree-lines" width="' + width + '" height="' + height + '" aria-hidden="true">' + paths.join('') + '</svg>');
+
+    nodes.forEach(function(n){
+      var style = 'left:' + n.x + 'px; top:' + n.y + 'px;';
+      if(n.id === null){
+        html.push('<div class="tnode unknown" style="' + style + '"><p class="tn-name">' +
+          (n.role === 'father' ? 'Father' : 'Mother') + ' not yet found</p><p class="tn-sub">a place to research</p></div>');
+        return;
+      }
+      var p = state.people.get(n.id) || {};
+      var sexCls = n.role === 'father' ? 'male' : n.role === 'mother' ? 'female' :
+        (p.sex === 'male' ? 'male' : p.sex === 'female' ? 'female' : '');
+      var cls = 'tnode ' + sexCls + (n.role === 'focus' ? ' focus' : '') + (n.role === 'spouse' ? ' spouse' : '');
+      var priv = isPrivateLiving(n.id);
+      var sub = personYearRange(n.id);
+      if(n.role === 'spouse'){
+        sub = (n.partners ? 'partner' : '⚭ spouse') + (n.marYear ? ' · m. ' + n.marYear : '') + (sub ? ' · ' + sub : '');
+      }
+      var tags = [];
+      var catIcons = categoryIconsHtml(n.id);
+      if(catIcons) tags.push(catIcons);
+      var c = counts.get(n.id);
+      if(c > 1) tags.push('<span class="tn-dup" title="Appears ' + c + ' times in this view — the family married back into itself">×' + c + '</span>');
+      var ci = cousinInfoForChild(n.id);
+      if(ci && !ci.verify) tags.push('<span class="tn-cousin" title="Parents were ' + escapeHtml(ci.rel) + '">⚭</span>');
+      if(n.role === 'spouse' && n.before) tags.push('<span class="tn-anc" title="' + countText(n.before) + ' known ancestor' + (n.before === 1 ? '' : 's') + ' — click to see their tree">↑' + countText(n.before) + '</span>');
+      html.push('<div class="' + cls + '" style="' + style + '" data-id="' + n.id + '"' +
+        (priv ? '' : ' tabindex="0" role="button"') +
+        ' title="' + escapeHtml(personLabel(n.id) + (sub ? ' — ' + sub : '')) + '">' +
+        '<p class="tn-name">' + escapeHtml(personLabel(n.id)) + '</p>' +
+        (sub ? '<p class="tn-sub">' + escapeHtml(sub) + '</p>' : '') +
+        (tags.length ? '<span class="tn-tags">' + tags.join('') + '</span>' : '') +
+        '</div>');
+      // records beyond the edge of the view: earlier generations to the right, later ones to the left
+      if(n.before && n.role !== 'spouse'){
+        html.push('<button type="button" class="tpill before" data-id="' + n.id + '" style="left:' + (n.x + TREE_W + 6) + 'px; top:' + (n.y + TREE_H/2 - 10) + 'px;"' +
+          ' title="' + countText(n.before) + ' more known ancestor' + (n.before === 1 ? '' : 's') + ' further back — click to move here">' +
+          '+' + countText(n.before) + ' earlier ›</button>');
+      }
+      if(n.after){
+        html.push('<button type="button" class="tpill after" data-id="' + n.id + '" style="left:' + (n.x - 6) + 'px; top:' + (n.y + TREE_H/2 - 10) + 'px;"' +
+          ' title="' + countText(n.after) + ' known descendant' + (n.after === 1 ? '' : 's') + ' — click to move here">' +
+          '‹ +' + countText(n.after) + ' later</button>');
+      }
+    });
+
+    treeCanvas.style.width = width + 'px';
+    treeCanvas.style.height = height + 'px';
+    treeCanvas.style.zoom = tree.zoom;
+    treeCanvas.innerHTML = html.join('');
+
+    renderTreeSiblings(focus);
+    renderTreeDetail(focus);
+    treeBack.disabled = !tree.history.length;
+    treeHome.disabled = focus === state.rootId;
+
+    // bring the focus card into view
+    var fx = (focusNode.x + TREE_W/2) * tree.zoom, fy = (focusNode.y + TREE_H/2) * tree.zoom;
+    treeScroll.scrollLeft = Math.max(0, fx - treeScroll.clientWidth * 0.38);
+    treeScroll.scrollTop = Math.max(0, fy - treeScroll.clientHeight / 2);
+  }
+
+  function renderTreeSiblings(id){
+    var p = parentsOf(id);
+    if(p.famId === undefined){ treeSiblings.innerHTML = ''; return; }
+    var sibs = (state.familyChildren.get(p.famId) || []).filter(function(s){ return s !== id; })
+      .sort(function(a,b){ return birthSortKey(a) - birthSortKey(b); });
+    if(!sibs.length){ treeSiblings.innerHTML = 'No brothers or sisters recorded.'; return; }
+    treeSiblings.innerHTML = 'Brothers &amp; sisters: ' + sibs.map(function(s){
+      var yr = personYearRange(s);
+      return '<button type="button" class="sib" data-id="' + s + '"' + (isPrivateLiving(s) ? ' disabled' : '') + '>' +
+        escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + '</button>';
+    }).join('');
+  }
+
+  function renderTreeDetail(id){
+    var vitals = personVitals(id);
+    var wiki = personWiki(id);
+    var rel = relationToRoot(id);
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<p class="name">' + escapeHtml(personLabel(id)) + '</p>' +
+      (rel ? '<p class="tree-rel-root">' + escapeHtml(rel) + '</p>' : '') +
+      (vitals.birth ? '<p class="years">' + escapeHtml(vitals.birth) + '</p>' : '') +
+      (vitals.death ? '<p class="years">' + escapeHtml(vitals.death) + '</p>' : '') +
+      spousesHtml(id) +
+      categoryBadgesHtml(id) +
+      cousinPillHtml(cousinInfoForChild(id)) +
+      wikiSummaryHtml(wiki, id) +
+      storiesHtml(id) +
+      '<div class="tree-actions">' +
+        (id !== state.rootId ? '<button type="button" data-act="line">How they connect to ' + escapeHtml(personLabel(state.rootId)) + '</button>' : '') +
+      '</div>';
+    treeDetail.innerHTML = '';
+    treeDetail.appendChild(card);
+    var note = document.createElement('p');
+    note.className = 'tree-note';
+    note.innerHTML = 'Click anyone to move them to the middle. Dashed boxes are parents <b>not yet found</b>. ' +
+      'A <b>×2</b> badge means the person appears more than once here because the family married back into itself — hover it to see every copy. ' +
+      '<b>+N earlier ›</b> on the right edge counts known ancestors further back; <b>‹ +N later</b> on a child counts their known descendants; ' +
+      '<b>↑N</b> on a spouse counts their known ancestors. Click any of them to move there.';
+    treeDetail.appendChild(note);
+    applyCardPortrait(card, wiki, state.pictureById.get(id));
+  }
+
+  treeCanvas.addEventListener('click', function(e){
+    var el = e.target.closest('.tnode[data-id], .tpill[data-id]');
+    if(el && !tree.justPanned) setTreeFocus(parseInt(el.getAttribute('data-id'), 10));
+  });
+  treeCanvas.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target.closest('.tnode[data-id]');
+    if(!el) return;
+    e.preventDefault();
+    setTreeFocus(parseInt(el.getAttribute('data-id'), 10));
+  });
+  // hovering a repeated person lights up every copy of them
+  treeCanvas.addEventListener('mouseover', function(e){
+    var el = e.target.closest('.tnode[data-id]');
+    var prev = treeCanvas.querySelectorAll('.tnode.hl');
+    for(var i=0;i<prev.length;i++) prev[i].classList.remove('hl');
+    if(!el || !el.querySelector('.tn-dup')) return;
+    var all = treeCanvas.querySelectorAll('.tnode[data-id="' + el.getAttribute('data-id') + '"]');
+    for(var j=0;j<all.length;j++) all[j].classList.add('hl');
+  });
+  treeSiblings.addEventListener('click', function(e){
+    var b = e.target.closest('.sib');
+    if(b && !b.disabled) setTreeFocus(parseInt(b.getAttribute('data-id'), 10));
+  });
+  treeDetail.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act="line"]');
+    if(b) showChainTo(tree.focus);
+  });
+  treeBack.addEventListener('click', function(){
+    if(!tree.history.length) return;
+    tree.focus = tree.history.pop();
+    renderTree();
+  });
+  treeHome.addEventListener('click', function(){ setTreeFocus(state.rootId); });
+  treeGens.addEventListener('change', renderTree);
+  function setTreeZoom(z){
+    var cx = (treeScroll.scrollLeft + treeScroll.clientWidth/2) / tree.zoom;
+    var cy = (treeScroll.scrollTop + treeScroll.clientHeight/2) / tree.zoom;
+    tree.zoom = Math.max(0.4, Math.min(1.5, Math.round(z * 10) / 10));
+    treeCanvas.style.zoom = tree.zoom;
+    treeScroll.scrollLeft = cx * tree.zoom - treeScroll.clientWidth/2;
+    treeScroll.scrollTop = cy * tree.zoom - treeScroll.clientHeight/2;
+  }
+  document.getElementById('treeZoomIn').addEventListener('click', function(){ setTreeZoom(tree.zoom + 0.1); });
+  document.getElementById('treeZoomOut').addEventListener('click', function(){ setTreeZoom(tree.zoom - 0.1); });
+
+  // drag the background to pan
+  (function(){
+    var start = null;
+    treeScroll.addEventListener('pointerdown', function(e){
+      if(e.button !== 0 || e.pointerType === 'touch') return;   // touch already scrolls natively
+      start = {x:e.clientX, y:e.clientY, l:treeScroll.scrollLeft, t:treeScroll.scrollTop, moved:false};
+    });
+    window.addEventListener('pointermove', function(e){
+      if(!start) return;
+      var mx = e.clientX - start.x, my = e.clientY - start.y;
+      if(!start.moved && Math.abs(mx) + Math.abs(my) < 5) return;
+      start.moved = true;
+      treeScroll.classList.add('panning');
+      treeScroll.scrollLeft = start.l - mx;
+      treeScroll.scrollTop = start.t - my;
+    });
+    window.addEventListener('pointerup', function(){
+      if(!start) return;
+      tree.justPanned = start.moved;
+      start = null;
+      treeScroll.classList.remove('panning');
+      setTimeout(function(){ tree.justPanned = false; }, 0);
+    });
+  })();
+
+  treeInput.addEventListener('input', function(){
+    var q = treeInput.value.trim().toLowerCase();
+    treeResults.innerHTML = '';
+    if(q.length < 2) return;
+    var matches = [];
+    state.people.forEach(function(p, id){
+      if(matches.length >= 25) return;
+      var name = (p.given + ' ' + p.surname).trim();
+      if(name.toLowerCase().indexOf(q) !== -1 && !isPrivateLiving(id)) matches.push({id:id, name:name});
+    });
+    matches.forEach(function(m){
+      var li = document.createElement('li');
+      var yr = personYearRange(m.id);
+      li.innerHTML = '<span>' + escapeHtml(m.name || '(unnamed)') + '</span><span class="meta">' + escapeHtml(yr || '#' + m.id) + '</span>';
+      li.addEventListener('click', function(){
+        treeInput.value = '';
+        treeResults.innerHTML = '';
+        setTreeFocus(m.id);
+      });
+      treeResults.appendChild(li);
+    });
+  });
+  treeInput.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ treeInput.value = ''; treeResults.innerHTML = ''; }
+    if(e.key === 'Enter' && treeResults.firstChild) treeResults.firstChild.click();
+  });
+
+  // "View in family tree" buttons on the Find-anyone cards
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.tree-jump');
+    if(!b) return;
+    e.preventDefault();
+    openTree(parseInt(b.getAttribute('data-tree'), 10));
+  });
 
   // ---------------- find-anyone tab ----------------
   function renderFindDirect(targetId){
