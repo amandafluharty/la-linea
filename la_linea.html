@@ -134,12 +134,13 @@ License: MIT
   .resultlist li{padding:7px 8px; font-size:13.5px; border-radius:2px; cursor:pointer; display:flex; justify-content:space-between; gap:6px;}
   .resultlist li:hover{background:var(--father); color:#FFFFFF;}
   .resultlist li .meta{opacity:0.6; font-size:11px; white-space:nowrap;}
+  .resultlist li.note, .resultlist li.note:hover{cursor:default; background:none; color:inherit; font-size:12.5px; font-style:italic; opacity:0.75;}
   .pic-icon{width:13px; height:13px; margin-left:5px; vertical-align:-2px; opacity:.7; flex:0 0 auto;}
   .pic-filter{display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px;}
   .pic-filter button{display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border:1px solid #00000022; border-radius:10px; background:var(--paper); color:#4A6178; font-family:var(--sans); font-size:11px; cursor:pointer;}
   .pic-filter button .pic-icon{margin:0;}
   .pic-filter button.on{background:#2B4A6E; border-color:#2B4A6E; color:#fff;}
-  #heritageSelect{width:100%; padding:6px 8px; font:inherit; font-size:13px; border:1px solid #C9D3DC; border-radius:2px; background:#fff; color:inherit;}
+  #heritageSelect, #castaSelect{width:100%; padding:6px 8px; font:inherit; font-size:13px; border:1px solid #C9D3DC; border-radius:2px; background:#fff; color:inherit;}
 
   .legend{display:flex; flex-direction:column; gap:7px; font-size:12.5px;}
   .legend .row{display:flex; align-items:center; gap:8px;}
@@ -187,6 +188,18 @@ License: MIT
     color:var(--cat); cursor:help;
   }
   .cat-icon{width:14px; height:14px; flex:0 0 auto;}
+  /* casta as recorded: a separate line of seal-style chips, apart from the heritage badges */
+  .casta-line{margin:6px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; position:relative; z-index:1;}
+  .casta-k{font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:#7A6A55; font-weight:600;}
+  .casta-chip{display:inline-flex; align-items:center; gap:5px; padding:1px 8px 1px 2px; border-radius:12px;
+    border:1px solid color-mix(in srgb, var(--casta) 45%, transparent); background:color-mix(in srgb, var(--casta) 9%, transparent);
+    font-size:10.5px; font-style:italic; color:var(--casta); cursor:help; line-height:18px;}
+  .casta-seal{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%;
+    background:var(--casta); color:#FBF6EC; font:600 8.5px/1 Georgia, "Times New Roman", serif; font-style:normal;
+    letter-spacing:.02em; box-shadow:inset 0 0 0 1.5px #FBF6EC, 0 0 0 1px var(--casta);}
+  .tnode .tn-casta, #treeSiblings .sib .tn-casta{display:inline-flex; cursor:help;}
+  .tnode .tn-casta .casta-seal, #treeSiblings .sib .tn-casta .casta-seal{width:15px; height:15px; font-size:7.5px;}
+  #treeSiblings .sib .tn-casta{margin-left:5px; vertical-align:-2px;}
 
   /* faded portrait behind cards that have a picture (from a Wikipedia match or your own Wikipedia link) */
   .card.has-portrait{overflow:hidden; min-height:118px;}
@@ -572,6 +585,16 @@ License: MIT
     </p>
     <select id="heritageSelect" aria-label="Heritage category"></select>
     <ul class="resultlist" id="heritageList"></ul>
+  </div>
+
+  <div class="panel" id="castaPanel" style="display:none;">
+    <h2>Casta (as recorded)</h2>
+    <p style="font-size:11.5px; color:#4A6178; line-height:1.5; margin:0 0 8px;">
+      The casta label a priest wrote in a colonial record, before 1822. It is what the record says, not a statement
+      about ancestry, and one person's label often changes between records. Hover a name for the record.
+    </p>
+    <select id="castaSelect" aria-label="Casta label"></select>
+    <ul class="resultlist" id="castaList"></ul>
   </div>
 
   <div class="panel" id="legendPanel" style="display:none;">
@@ -1063,14 +1086,17 @@ License: MIT
   }
   function loadCategories(rows){
     state.categoriesById = new Map();
+    state.castaById = new Map();
     rows.forEach(function(r){
       var id = parseInt(r.person_id,10), cid = parseInt(r.category_id,10);
       if(!id || !cid) return;
-      if(!state.categoriesById.has(id)) state.categoriesById.set(id, []);
-      state.categoriesById.get(id).push({id:cid, name:(r.category||'').trim(), desc:(r.description||'').trim(), note:(r.note||'').trim()});
+      // casta labels have their own section, so keep them out of the heritage badges
+      var m = (r.group||'').trim() === CASTA_GROUP ? state.castaById : state.categoriesById;
+      if(!m.has(id)) m.set(id, []);
+      m.get(id).push({id:cid, name:(r.category||'').trim(), desc:(r.description||'').trim(), note:(r.note||'').trim()});
     });
     state.have.categories = true;
-    if(state.rootId !== null){ buildHeritagePanel(); }
+    if(state.rootId !== null){ buildHeritagePanel(); buildCastaPanel(); }
     refreshFindTarget();
   }
 
@@ -1223,6 +1249,109 @@ License: MIT
       return '<span class="tn-cat" style="--cat:' + st.color + '" title="' + escapeHtml(tip) + '">' + categoryIconSvg(st.icon) + '</span>';
     }).join('');
   }
+  // ---- casta as recorded (categories under "Casta as recorded"): seal chips with the record's abbreviation ----
+  var CASTA_GROUP = 'Casta as recorded';
+  var CASTA_STYLE = {
+    'Español / Española':      {abbr:'Esp', label:'Español(a)',  color:'#8A6A2E'},
+    'Mestizo / Mestiza':       {abbr:'Mz',  label:'Mestizo(a)',  color:'#5F7A3A'},
+    'Mulato / Mulata':         {abbr:'Mu',  label:'Mulato(a)',   color:'#8C4A62'},
+    'Con mezcla de mulato':    {abbr:'cM',  label:'Con mezcla de mulato', color:'#A0603A'},
+    'Indio / India':           {abbr:'In',  label:'Indio(a)',    color:'#2E6B66'},
+    'Coyote / Coyota':         {abbr:'Co',  label:'Coyote(a)',   color:'#6A4C86'},
+    'Americano / Americana':   {abbr:'Am',  label:'Americano(a)', color:'#3F6688'}
+  };
+  function castaStyle(c){ return CASTA_STYLE[c.name] || {abbr:c.name.slice(0,2), label:c.name, color:'#6E6A60'}; }
+  function castaTip(c){
+    return 'Casta as recorded: ' + castaStyle(c).label + (c.note ? '\n' + c.note : '') +
+      '\n\nThe label the record gives, not a statement about ancestry.';
+  }
+  function castaSealHtml(c){
+    return '<span class="casta-seal" aria-hidden="true">' + escapeHtml(castaStyle(c).abbr) + '</span>';
+  }
+  function castaList(personId){
+    var list = state.castaById && state.castaById.get(personId);
+    if(!list || !list.length) return [];
+    // oldest record first: Americano (1822) always comes last
+    return list.slice().sort(function(a,b){ return (a.name === 'Americano / Americana') - (b.name === 'Americano / Americana'); });
+  }
+  function castaLineHtml(personId){
+    var list = castaList(personId);
+    if(!list.length) return '';
+    return '<p class="casta-line"><span class="casta-k">Casta as recorded</span>' + list.map(function(c){
+      var st = castaStyle(c);
+      return '<span class="casta-chip" style="--casta:' + st.color + '" title="' + escapeHtml(castaTip(c)) + '">' +
+        castaSealHtml(c) + escapeHtml(st.label) + '</span>';
+    }).join('') + '</p>';
+  }
+  function castaIconsHtml(personId){
+    return castaList(personId).map(function(c){
+      return '<span class="tn-casta" style="--casta:' + castaStyle(c).color + '" title="' + escapeHtml(castaTip(c)) + '">' + castaSealHtml(c) + '</span>';
+    }).join('');
+  }
+  var castaPanel = null, castaSelect = null, castaListEl = null, castaChoice = '';
+  function buildCastaPanel(){
+    castaPanel = castaPanel || document.getElementById('castaPanel');
+    castaSelect = castaSelect || document.getElementById('castaSelect');
+    castaListEl = castaListEl || document.getElementById('castaList');
+    if(!castaPanel || !state.castaById || !state.closure) return;
+    var byCat = new Map();
+    state.closure.forEach(function(v, id){
+      (state.castaById.get(id) || []).forEach(function(c){
+        if(!byCat.has(c.id)) byCat.set(c.id, {c:c, people:[]});
+        byCat.get(c.id).people.push({id:id, gen:v.gen, note:c.note});
+      });
+    });
+    // every label used anywhere in the tree, so a label held only by relatives off this line still appears
+    var allCat = new Map();
+    state.castaById.forEach(function(list, id){
+      list.forEach(function(c){
+        if(!allCat.has(c.id)) allCat.set(c.id, {c:c, people:[]});
+        allCat.get(c.id).people.push({id:id, note:c.note});
+      });
+    });
+    if(!allCat.size){ castaPanel.style.display = 'none'; return; }
+    castaPanel.style.display = 'block';
+    var order = Object.keys(CASTA_STYLE);
+    var cats = Array.from(allCat.entries()).sort(function(a,b){ return order.indexOf(a[1].c.name) - order.indexOf(b[1].c.name); });
+    if(castaChoice && !allCat.has(parseInt(castaChoice,10))) castaChoice = '';
+    castaSelect.innerHTML = '<option value="">Choose a label…</option>' + cats.map(function(e){
+      var n = byCat.has(e[0]) ? byCat.get(e[0]).people.length : 0;
+      return '<option value="' + e[0] + '"' + (String(e[0]) === String(castaChoice) ? ' selected' : '') + '>' +
+        escapeHtml(castaStyle(e[1].c).label) + (n ? ' (' + n + ')' : ' (none on this line)') + '</option>';
+    }).join('');
+    castaListEl.innerHTML = '';
+    if(!castaChoice) return;
+    var cid = parseInt(castaChoice,10);
+    var entry = byCat.get(cid);
+    if(!entry){
+      var head = document.createElement('li');
+      head.className = 'note';
+      head.textContent = 'No direct ancestors carry this label. Relatives in the tree who do:';
+      castaListEl.appendChild(head);
+      allCat.get(cid).people.forEach(function(e){
+        var li = document.createElement('li');
+        var years = personYearRange(e.id);
+        li.title = e.note || '';
+        li.innerHTML = '<span>' + personLabel(e.id) + '</span>' +
+          '<span class="meta">Not a direct ancestor' + (years ? ' · ' + years : '') + '</span>';
+        li.addEventListener('click', function(){ showChainTo(e.id); });
+        castaListEl.appendChild(li);
+      });
+      return;
+    }
+    entry.people.sort(function(a,b){ return b.gen - a.gen; }).forEach(function(e){
+      var li = document.createElement('li');
+      var years = personYearRange(e.id);
+      li.title = e.note || '';
+      li.innerHTML = '<span>' + personLabel(e.id) + '</span>' +
+        '<span class="meta">' + (e.gen === 0 ? 'Starting person' : 'Gen ' + e.gen) + (years ? ' · ' + years : '') + '</span>';
+      li.addEventListener('click', function(){ showChainTo(e.id); });
+      castaListEl.appendChild(li);
+    });
+  }
+  document.addEventListener('change', function(ev){
+    if(ev.target && ev.target.id === 'castaSelect'){ castaChoice = ev.target.value; buildCastaPanel(); }
+  });
   function loadCousins(rows){
     state.cousinByCouple.clear();
     rows.forEach(function(r){
@@ -1609,7 +1738,7 @@ License: MIT
       li.addEventListener('click', function(){ showChainTo(e.id); });
       wikiList.appendChild(li);
     });
-    buildHeritagePanel();
+    buildHeritagePanel(); buildCastaPanel();
   }
 
   // ---------------- search (change starting person only) ----------------
@@ -1710,7 +1839,7 @@ License: MIT
         (vitals.death ? '<p class="years">' + vitals.death + '</p>' : '') +
         spousesHtml(entry.id, i > 0 ? chainIds[i-1].id : null) +
         '<p class="gen">Generation ' + entry.gen + '</p>' +
-        categoryBadgesHtml(entry.id) +
+        categoryBadgesHtml(entry.id) + castaLineHtml(entry.id) +
         cousinPillHtml(cInfo) +
         wikiBlockHtml +
         storiesHtml(entry.id) +
@@ -2870,7 +2999,7 @@ License: MIT
         sub = (n.partners ? 'partner' : '⚭ spouse') + (n.marYear ? ' · m. ' + n.marYear : '') + (sub ? ' · ' + sub : '');
       }
       var tags = [];
-      var catIcons = categoryIconsHtml(n.id);
+      var catIcons = categoryIconsHtml(n.id) + castaIconsHtml(n.id);
       if(catIcons) tags.push(catIcons);
       var c = counts.get(n.id);
       if(c > 1) tags.push('<span class="tn-dup" title="Appears ' + c + ' times in this view — the family married back into itself">×' + c + '</span>');
@@ -2922,7 +3051,7 @@ License: MIT
     treeSiblings.innerHTML = 'Brothers &amp; sisters: ' + sibs.map(function(s){
       var yr = personYearRange(s);
       return '<button type="button" class="sib" data-id="' + s + '" title="#' + s + '"' + (isPrivateLiving(s) ? ' disabled' : '') + '>' +
-        escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + categoryIconsHtml(s) + '</button>';
+        escapeHtml(personLabel(s)) + (yr ? '<span class="yr">' + escapeHtml(yr) + '</span>' : '') + categoryIconsHtml(s) + castaIconsHtml(s) + '</button>';
     }).join('');
   }
 
@@ -2938,7 +3067,7 @@ License: MIT
       (vitals.birth ? '<p class="years">' + escapeHtml(vitals.birth) + '</p>' : '') +
       (vitals.death ? '<p class="years">' + escapeHtml(vitals.death) + '</p>' : '') +
       spousesHtml(id) +
-      categoryBadgesHtml(id) +
+      categoryBadgesHtml(id) + castaLineHtml(id) +
       cousinPillHtml(cousinInfoForChild(id)) +
       wikiSummaryHtml(wiki, id) +
       storiesHtml(id) +

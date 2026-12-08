@@ -1417,7 +1417,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,614,Birth,1723-02-22,D.+17230222..+00000000..,509,
 0,614,Death,1763-03-29,D.+17630329..+00000000..,510,
 0,614,Christen,1723-03-09,D.+17230309..+00000000..,452,
-1,224,Marriage,1742-06-17,D.+17420617..+00000000..,396,
+1,405,Marriage,1742-06-17,D.+17420617..+00000000..,396,
 0,615,Christen,1817-03-29,D.+18170329..+00000000..,295,
 1,406,Marriage,1839-08-29,D.+18390829..+00000000..,263,
 0,616,Birth,1784-03-24,D.+17840324..+00000000..,372,
@@ -1524,7 +1524,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,660,Death,1779-09-25,D.+17790925..+00000000..,359,
 0,660,Christen,1731-12-01,D.+17311201..+00000000..,396,
 0,660,Burial,1779-09-25,D.+17790925..+00000000..,396,
-1,259,Marriage,1760-11-26,D.+17601126..+00000000..,355,
+1,439,Marriage,1760-11-26,D.+17601126..+00000000..,355,
 0,661,Birth,1811,D.+18110000..+00000000..,0,
 0,661,Death,1839-02-25,D.+18390225..+00000000..,282,
 0,661,Christen,1816-05-02,D.+18160502..+00000000..,263,
@@ -1575,7 +1575,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,680,Death,1905-02-22,D.+19050222..+00000000..,286,
 0,680,Christen,1828-06-15,D.+18280615..+00000000..,306,
 1,453,Marriage,1850-02-11,D.+18500211..+00000000..,383,
-1,268,Marriage,1819-06-16,D.+18190616..+00000000..,525,
+1,268,Marriage,1728-05-02,DA+17280502..+00000000..,385,
 0,683,Birth,1850,D.+18500000.A+00000000..,263,
 0,683,Death,,.,484,
 0,683,Christen,1850-12-26,D.+18501226..+00000000..,382,
@@ -1645,7 +1645,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,717,Burial,1723-08-05,D.+17230805..+00000000..,431,
 0,718,Birth,1699,D.+16990000.A+00000000..,396,
 0,718,Death,1762-03-14,D.+17620314..+00000000..,452,
-1,291,Marriage,1724-09-15,D.+17240915..+00000000..,396,
+1,291,Marriage,1723-08-04,DB+17230804..+00000000..,0,
 0,719,Birth,1835,D.+18350000.A+00000000..,468,
 0,720,Birth,1725,D.+17250000..+00000000..,535,
 0,720,Death,1761,DB+17610000..+00000000..,0,
@@ -45543,3 +45543,4 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,1543,Burial,1747-07-20,,385,"Buried in the parish church of Santa María de las Parras; español, single, age 40 or more"
 0,26583,Birth,1718,,762,"""Natural de la Ciudad de Durango""; living in Parras from about 1718"
 1,21557,Marriage,1733-11-16,,385,At the doors of the parish church of Santa María de las Parras
+1,118,Marriage,1816-02-26,,282,
