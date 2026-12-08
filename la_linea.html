@@ -1070,6 +1070,7 @@ License: MIT
     crescent:'<path d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor"/>',
     pyramid: '<path d="M10 3h4v3h3v4h2v4h2v5H3v-5h2v-4h2V6h3z" fill="currentColor"/><path d="M11 19v-4h2v4z" fill="#fff" opacity=".8"/>',
     africa:  '<path d="M6 4 10 2.6 14 3.6 16.2 4.3 18.2 7.2 21.3 9.6 18.6 12.4 18 15.2 16 19 14.6 21.4 12.6 21.4 11.2 17.2 10.6 13.4 8.6 11.6 4.2 11.2 2.6 8.2 3.6 5.6z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="20.2" cy="17.2" rx=".9" ry="2" transform="rotate(20 20.2 17.2)" fill="currentColor"/>',
+    dna:     '<path d="M7 2c0 5 10 5 10 10S7 17 7 22 M17 2c0 5-10 5-10 10s10 5 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 5h7 M8.5 19h7 M10 9.5h4 M10 14.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     tag:     '<path d="M3 3h8l10 10-8 8L3 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/>'
   };
   var CATEGORY_STYLE = {
@@ -1079,7 +1080,11 @@ License: MIT
     5:  {label:'Guanche',              color:'#2E7F86', icon:'mountain'},
     21: {label:'Morisco',              color:'#3F7D4E', icon:'crescent'},
     22: {label:'Indigenous Mexican',   color:'#B4553A', icon:'pyramid'},
-    24: {label:'Afro-Mexican',         color:'#4A5BA8', icon:'africa'}
+    24: {label:'Afro-Mexican',         color:'#4A5BA8', icon:'africa'},
+    34: {label:'DNA-supported African',    color:'#1F7A6B', icon:'dna'},
+    35: {label:'DNA-supported Indigenous', color:'#8A6A1F', icon:'dna'},
+    36: {label:'DNA-supported Converso',   color:'#6A4E9C', icon:'dna'},
+    37: {label:'DNA-supported Guanche',    color:'#2E7F86', icon:'dna'}
   };
   function categoryIconSvg(name){
     return '<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">' + (CATEGORY_ICONS[name] || CATEGORY_ICONS.tag) + '</svg>';

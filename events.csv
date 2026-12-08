@@ -231,7 +231,7 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,124,Christen,1836-12-18,D.+18361218..+00000000..,282,
 0,125,Birth,1898-01-25,D.+18980125..+00000000..,267,
 0,126,Christen,1854-08-12,D.+18540812..+00000000..,236,
-0,127,Birth,1861-09-03,D.+18610903..+00000000..,267,
+0,127,Birth,1861-09-08,,267,
 0,128,Birth,1842-02-10,D.+18420210..+00000000..,323,
 0,128,Death,1892,D.+18920000.A+00000000..,0,
 0,128,Christen,1842-10-02,D.+18421002..+00000000..,282,
@@ -45544,3 +45544,6 @@ OwnerType,OwnerID,EventType,Date,RawDate,PlaceID,Description
 0,26583,Birth,1718,,762,"""Natural de la Ciudad de Durango""; living in Parras from about 1718"
 1,21557,Marriage,1733-11-16,,385,At the doors of the parish church of Santa María de las Parras
 1,118,Marriage,1816-02-26,,282,
+1,21558,Marriage,1830-11-13,,461,
+0,26587,Birth,1809-07-13,,461,
+0,26587,Christen,1809-07-16,,461,
