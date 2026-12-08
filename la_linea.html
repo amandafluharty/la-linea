@@ -1071,6 +1071,9 @@ License: MIT
     pyramid: '<path d="M10 3h4v3h3v4h2v4h2v5H3v-5h2v-4h2V6h3z" fill="currentColor"/><path d="M11 19v-4h2v4z" fill="#fff" opacity=".8"/>',
     africa:  '<path d="M6 4 10 2.6 14 3.6 16.2 4.3 18.2 7.2 21.3 9.6 18.6 12.4 18 15.2 16 19 14.6 21.4 12.6 21.4 11.2 17.2 10.6 13.4 8.6 11.6 4.2 11.2 2.6 8.2 3.6 5.6z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="20.2" cy="17.2" rx=".9" ry="2" transform="rotate(20 20.2 17.2)" fill="currentColor"/>',
     dna:     '<path d="M7 2c0 5 10 5 10 10S7 17 7 22 M17 2c0 5-10 5-10 10s10 5 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 5h7 M8.5 19h7 M10 9.5h4 M10 14.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    island:  '<path d="M1.5 20.5c3.5-2 7-2 10.5 0s7 2 10.5 0V23h-21z" fill="currentColor"/><path d="M12.5 19.5c0-4-.5-7-1.5-9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 10C8.5 6.5 4.5 6.8 3 9.2c3-.9 5.4-.5 8 .8zM11 10c2.2-3.8 6.4-4 8-1.8-3-.6-5.4 0-8 1.8zM11 10c-.6-3.8-3.2-6-5.6-6.4 2.6 1.4 4.4 3.4 5.6 6.4zM11 10c1.4-3.4 4-4.8 6.2-4.6-2.4.9-4.4 2.4-6.2 4.6z" fill="currentColor"/>',
+    castle:  '<path d="M3 21.5V8h3v2.2h2.2V8h2.2v2.2h3.2V8h2.2v2.2H18V8h3v13.5h-6.3v-4.8a2.7 2.7 0 0 0-5.4 0v4.8z" fill="currentColor"/><path d="M10.6 3.2h2.8v3.6h-2.8z" fill="currentColor"/>',
+    sphere:  '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="8.6" ry="3.2" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.4v17.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
     tag:     '<path d="M3 3h8l10 10-8 8L3 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/>'
   };
   var CATEGORY_STYLE = {
@@ -1081,13 +1084,25 @@ License: MIT
     21: {label:'Morisco',              color:'#3F7D4E', icon:'crescent'},
     22: {label:'Indigenous Mexican',   color:'#B4553A', icon:'pyramid'},
     24: {label:'Afro-Mexican',         color:'#4A5BA8', icon:'africa'},
-    34: {label:'DNA-supported African',    color:'#1F7A6B', icon:'dna'},
-    35: {label:'DNA-supported Indigenous', color:'#8A6A1F', icon:'dna'},
-    36: {label:'DNA-supported Converso',   color:'#6A4E9C', icon:'dna'},
-    37: {label:'DNA-supported Guanche',    color:'#2E7F86', icon:'dna'}
+    34: {label:'African (DNA-consistent)',    color:'#1F7A6B', icon:'dna+africa'},
+    35: {label:'Indigenous (DNA-consistent)', color:'#8A6A1F', icon:'dna+pyramid'},
+    36: {label:'Converso (DNA-consistent)',   color:'#6A4E9C', icon:'dna+star'},
+    37: {label:'Guanche (DNA-consistent)',    color:'#2E7F86', icon:'dna+mountain'},
+    39: {label:'Canary Islander',      color:'#2F7FA8', icon:'island'},
+    40: {label:'Born in Spain',        color:'#A33A2E', icon:'castle'},
+    41: {label:'Born in Portugal',     color:'#2E7A44', icon:'sphere'}
   };
+  // "dna+X": the heritage icon X with a small DNA helix in the corner, so each DNA label has its own icon
   function categoryIconSvg(name){
-    return '<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">' + (CATEGORY_ICONS[name] || CATEGORY_ICONS.tag) + '</svg>';
+    var inner;
+    if(name && name.indexOf('dna+') === 0){
+      inner = '<g transform="scale(.8)">' + (CATEGORY_ICONS[name.slice(4)] || CATEGORY_ICONS.tag) + '</g>' +
+        '<circle cx="17.6" cy="17.6" r="6.4" fill="#fff"/>' +
+        '<g transform="translate(12.2 12.2) scale(.45)">' + CATEGORY_ICONS.dna + '</g>';
+    } else {
+      inner = CATEGORY_ICONS[name] || CATEGORY_ICONS.tag;
+    }
+    return '<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
   }
   function loadCategories(rows){
     state.categoriesById = new Map();

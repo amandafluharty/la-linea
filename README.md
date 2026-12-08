@@ -14,10 +14,9 @@ A family history site that follows one family's line back through northern Mexic
   - read from a parish record, with the source cited
   - probable, from a close relative's record
   - inferred from both parents' labels
-  - taken from a birthplace in Spain or Portugal
 
   A casta label records what someone else wrote down at the time. It is not a statement about a person's ancestry or DNA.
-- **Heritage & demographics.** Groups that cut across the tree, such as conquistadors and settlers, nobility, crypto-Jewish and Morisco heritage, Canary Islanders, and Indigenous (Mexican and Guanche) and African ancestry.
+- **Heritage & demographics.** Groups that cut across the tree, each with its own icon: conquistadors and settlers, nobility, crypto-Jewish and Morisco heritage, Canary Islanders, people born in Spain or Portugal, and Indigenous (Mexican and Guanche) and African ancestry. Some groups also have a "DNA-consistent" label, which means the group fits the DNA results; it does not prove descent from that group.
 - **Cousin marriages.** Couples in the line who were related to each other, and how. A small symbol marks people whose parents were cousins.
 - **Researched links.** Everyone in the line who has a link to an article, summary or record, filterable by picture type.
 
