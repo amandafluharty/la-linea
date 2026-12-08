@@ -87,7 +87,6 @@ FamilyID,FatherID,MotherID,Relationship
 88,250,0,married
 89,142,263,married
 90,142,257,married
-91,143,149,married
 92,275,274,married
 93,276,277,married
 94,267,151,married
@@ -11338,3 +11337,7 @@ FamilyID,FatherID,MotherID,Relationship
 21558,26587,26588,married
 21559,26589,26590,married
 21560,26591,26592,married
+21561,41,26594,married
+21562,38,26595,married
+21563,32,26596,married
+21564,26597,12,married

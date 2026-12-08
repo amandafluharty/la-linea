@@ -9,13 +9,13 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 9,Evangelino,Alvarado,Male,1919,,LV8K-5X9
 10,Maribel,Alvarado,Female,1961,,G358-CHB
 11,Francisca,Sauceda,Female,,,P3MC-5QK
-12,Private,(living),Male,,,
+12,Private,(living),Female,,,
 13,Cleofas,Sáenz Herrera,Male,1897,,G3P1-5NY
 14,Eloisa,González González,Female,1899,,G3P1-TGX
 15,Ramon,Sauceda Castillo,Male,1872,,G8BT-4NB
 16,Eusebia,Alcocer Martinez,Female,1872,,G8BT-3PF
 17,Juan,Martinez,Male,1872,,P3MC-SL6
-18,Ignacia,Resendez Martinez,Female,1883,,P3MC-8J6
+18,Ignacia,Resendez Martinez,Female,1876,,P3MC-8J6
 19,Cecilia,Gonzalez,Female,1901,,L55S-TFZ
 20,Natividad,Sauceda Alcocer,Male,1910,,PC84-37M
 21,Adolfo,Saenz Gonzalez,Male,1929,,GKVL-23T
@@ -29,7 +29,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 29,José Jesús,Gonzalez Valdez,Male,1898,,LKMC-VJP
 30,Ascencion,Saenz de la Garza,Male,1874,,GZ1Q-XLG
 31,Tiburcia,Herrera López,Female,1875,,G35M-38F
-32,Arnulfo,Martinez Reséndez,Male,1910,,P4GW-Z3S
+32,Arnulfo,Martinez Reséndez,Male,1907,,P4GW-Z3S
 33,Juana,Martinez Resendez,Female,1897,,P4G7-KL6
 34,Eligio,Martinez,Male,,,GM1Z-56J
 35,Maria Julia,Medellin Bacanegra,Female,1854,,GM1Z-SGF
@@ -38,7 +38,7 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 38,Jose,Martinez Recendez,Male,1909,,L178-BFY
 39,Matilde,Alcoser,Male,,,M2R1-L22
 40,Benita,González Ozuna,Female,1879,,G3P1-V1H
-41,Apolonio,MARTINEZ,Male,1909,,PSGJ-RRZ
+41,Apolonio,MARTINEZ,Male,1904,,PSGJ-RRZ
 42,Private,(living),Male,,,
 43,Felicitas,Alvarado,Female,1927,,GD4H-BQJ
 44,Jesus,Alvarado,Male,1924,,GD4C-3B1
@@ -140,13 +140,11 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 140,Fortino,Saenz,Male,1882,,L1FZ-GCP
 141,Juana,Ramirez García,Female,1893,,G9SV-NJG
 142,Cecilio,Saenz Garza,Male,1867,,LQ1N-6KG
-143,Jose,Resendes,Male,,,GX5K-YVX
 144,Maria,Olivares Garcia,Female,1896,,G8MH-5WM
 145,Maria Benita,Vasquez De los Reyes,Female,1819,,KGJJ-MM6
 146,Jose Benito,Saenz Hinojosa,Male,,,KGJJ-MMD
 147,Bonifacia,Pruneda,Female,1901,,GDL3-R7L
 148,Octavia,Pruneda Suárez,Female,1907,,GQFT-DKZ
-149,Ma Gorgonia,Soto,Female,,,GX5K-5YY
 150,Guillermo,Pruneda Suárez,Male,1911,,LYB9-FTV
 151,Ignacia,Pruneda,Female,1903,,GN3W-N72
 152,Tiburcio,Gordiano,Male,,,GL49-3B2
@@ -26387,3 +26385,8 @@ PersonID,GivenName,Surname,Sex,BirthYearGuess,IsLiving_unavailable,FSID
 26590,María Guadalupe,Almaguer,Female,,,
 26591,Zeferino,Tamez,Male,,,
 26592,María Clara,Rendón,Female,,,
+26593,Martiniana,Martínez Reséndez,Female,1912,,
+26594,Patrocinia,Orozco,Female,,,
+26595,Evita,Guerrero,Female,,,
+26596,Martina,Figueroa,Female,,,
+26597,Private,(living),Male,,,
