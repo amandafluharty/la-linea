@@ -1084,10 +1084,6 @@ License: MIT
     21: {label:'Morisco',              color:'#3F7D4E', icon:'crescent'},
     22: {label:'Indigenous Mexican',   color:'#B4553A', icon:'pyramid'},
     24: {label:'Afro-Mexican',         color:'#4A5BA8', icon:'africa'},
-    34: {label:'African (DNA-consistent)',    color:'#1F7A6B', icon:'dna+africa'},
-    35: {label:'Indigenous (DNA-consistent)', color:'#8A6A1F', icon:'dna+pyramid'},
-    36: {label:'Converso (DNA-consistent)',   color:'#6A4E9C', icon:'dna+star'},
-    37: {label:'Guanche (DNA-consistent)',    color:'#2E7F86', icon:'dna+mountain'},
     39: {label:'Canary Islander',      color:'#2F7FA8', icon:'island'},
     40: {label:'Born in Spain',        color:'#A33A2E', icon:'castle'},
     41: {label:'Born in Portugal',     color:'#2E7A44', icon:'sphere'}
@@ -1104,12 +1100,15 @@ License: MIT
     }
     return '<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
   }
+  var HIDDEN_CATEGORIES = {34:1, 35:1, 36:1, 37:1};
   function loadCategories(rows){
     state.categoriesById = new Map();
     state.castaById = new Map();
     rows.forEach(function(r){
       var id = parseInt(r.person_id,10), cid = parseInt(r.category_id,10);
       if(!id || !cid) return;
+      // the "DNA-consistent" tags only mark a subset of people who already carry the plain tag, so leave them out
+      if(HIDDEN_CATEGORIES[cid]) return;
       // casta labels have their own section, so keep them out of the heritage badges
       var m = (r.group||'').trim() === CASTA_GROUP ? state.castaById : state.categoriesById;
       if(!m.has(id)) m.set(id, []);
